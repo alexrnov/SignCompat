@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -98,44 +99,55 @@ fun SignComponent(
 								Text(text = sign.icon, style = whiteEmojiStyle, fontSize = 14.sp)
 							}
 
-							Box(
-								modifier = Modifier.weight(1f).padding(end = 3.dp),
-								contentAlignment = Alignment.Center
+							// Убрали лишний Box, растянули Column на всю высоту ячейки
+							Column(
+								modifier = Modifier
+									.weight(1f)
+									.fillMaxHeight()
+									.padding(horizontal = 3.dp, vertical = 2.dp), // Небольшой защитный отступ от границ кнопки
+								horizontalAlignment = Alignment.CenterHorizontally,
+								verticalArrangement = Arrangement.SpaceEvenly // Та самая «пружина»
 							) {
-								Column(
-									horizontalAlignment = Alignment.CenterHorizontally,
-									verticalArrangement = Arrangement.spacedBy(2.dp)
-								) {
-									Text(
-										text = sign.name,
-										modifier = Modifier
-											.padding(start = 3.dp, end = 3.dp)
-											.then(
-												if (isSelected) {
-													Modifier.basicMarquee(iterations = Int.MAX_VALUE)
-												} else {
-													Modifier
-												}
-											),
-										maxLines = 1,
-										overflow = if (isSelected) TextOverflow.Clip else TextOverflow.Ellipsis,
-										style = MaterialTheme.typography.labelLarge,
-										color = MaterialTheme.colorScheme.onSurfaceVariant
-									)
-
-									Text(
-										text = sign.period,
-										maxLines = 1,
-										overflow = TextOverflow.Ellipsis,
-										style = MaterialTheme.typography.bodySmall,
-										autoSize = TextAutoSize.StepBased(
-											minFontSize = 10.sp,
-											maxFontSize = MaterialTheme.typography.bodySmall.fontSize,
-											stepSize = 0.5.sp
-										),
-										color = MaterialTheme.colorScheme.onSurfaceVariant
-									)
-								}
+								Text(
+									text = sign.name,
+									modifier = Modifier
+										.padding(end = 2.dp)
+										.then(
+										if (isSelected) {
+											Modifier.basicMarquee(iterations = Int.MAX_VALUE)
+										} else {
+											Modifier
+										}
+									),
+									maxLines = 1,
+									overflow = if (isSelected) TextOverflow.Clip else TextOverflow.Ellipsis,
+									style = MaterialTheme.typography.labelLarge.copy(
+										platformStyle = PlatformTextStyle(includeFontPadding = false),
+										lineHeightStyle = LineHeightStyle(
+											alignment = LineHeightStyle.Alignment.Center,
+											trim = LineHeightStyle.Trim.Both
+										)
+									),
+									color = MaterialTheme.colorScheme.onSurfaceVariant
+								)
+								Text(
+									text = sign.period,
+									maxLines = 1,
+									overflow = TextOverflow.Ellipsis,
+									style = MaterialTheme.typography.bodySmall.copy(
+										platformStyle = PlatformTextStyle(includeFontPadding = false),
+										lineHeightStyle = LineHeightStyle(
+											alignment = LineHeightStyle.Alignment.Center,
+											trim = LineHeightStyle.Trim.Both
+										)
+									),
+									autoSize = TextAutoSize.StepBased(
+										minFontSize = 10.sp,
+										maxFontSize = MaterialTheme.typography.bodySmall.fontSize,
+										stepSize = 0.5.sp
+									),
+									color = MaterialTheme.colorScheme.onSurfaceVariant
+								)
 							}
 						}
 					}
