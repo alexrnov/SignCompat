@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +32,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun LegendComponent(modifier: Modifier = Modifier) {
@@ -38,12 +42,19 @@ fun LegendComponent(modifier: Modifier = Modifier) {
 			//.background(Color.Red)
 	) {
 		Box(
-			modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp),
+			modifier = Modifier.fillMaxWidth()
+				.padding(bottom = 2.dp),
 			contentAlignment = Alignment.Center
 		) {
 			Text(
 				text = "Совместимость",
-				style = MaterialTheme.typography.titleMedium,
+				style = MaterialTheme.typography.titleMedium.copy(
+					platformStyle = PlatformTextStyle(includeFontPadding = false),
+					lineHeightStyle = LineHeightStyle(
+						alignment = LineHeightStyle.Alignment.Center,
+						trim = LineHeightStyle.Trim.Both // Убираем невидимые отступы сверху/снизу
+					)
+				),
 				textAlign = TextAlign.Center,
 				overflow = TextOverflow.Ellipsis,
 				maxLines = 1,
@@ -113,7 +124,11 @@ fun LegendItem(
 	modifier: Modifier = Modifier
 ) {
 	val textStyle = MaterialTheme.typography.labelLarge.copy(
-		platformStyle = PlatformTextStyle(includeFontPadding = false)
+		platformStyle = PlatformTextStyle(includeFontPadding = false),
+		lineHeightStyle = LineHeightStyle(
+			alignment = LineHeightStyle.Alignment.Center,
+			trim = LineHeightStyle.Trim.Both // Убираем невидимые отступы сверху/снизу
+		)
 	)
 	val density = LocalDensity.current
 
@@ -127,9 +142,7 @@ fun LegendItem(
 				.height(4.dp)
 				.background(color, shape = CircleShape)
 				.alignBy { placeable ->
-					// Вычисляем оптическую середину строчной буквы в пикселях с учетом fontScale
 					val xHeightCenterPx = with(density) { (textStyle.fontSize * 0.28f).roundToPx() }
-					// Совмещаем геометрический центр линии (measuredHeight / 2) с оптическим центром букв
 					(placeable.measuredHeight / 2) + xHeightCenterPx
 				}
 		)
@@ -138,7 +151,9 @@ fun LegendItem(
 
 		Text(
 			text = text,
-			modifier = Modifier.alignBy(FirstBaseline),
+			modifier = Modifier
+				.weight(1f) // Ограничиваем ширину текста оставшимся местом в Row
+				.alignBy(FirstBaseline),
 			style = textStyle,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			maxLines = 1,
