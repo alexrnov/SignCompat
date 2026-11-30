@@ -17,8 +17,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,14 +39,13 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun LegendComponent(modifier: Modifier = Modifier) {
 	Column(
-		modifier = modifier
-			.fillMaxWidth()
-			//.background(Color.Red)
+		modifier = modifier.fillMaxWidth(),
+		verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
 	) {
+		// 1. Заголовок
 		Box(
-			modifier = Modifier.fillMaxWidth()
-				.padding(bottom = 2.dp),
-			contentAlignment = Alignment.Center
+			modifier = Modifier.fillMaxWidth(),
+			contentAlignment = Alignment.Center,
 		) {
 			Text(
 				text = "Совместимость",
@@ -52,7 +53,7 @@ fun LegendComponent(modifier: Modifier = Modifier) {
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
 					lineHeightStyle = LineHeightStyle(
 						alignment = LineHeightStyle.Alignment.Center,
-						trim = LineHeightStyle.Trim.Both // Убираем невидимые отступы сверху/снизу
+						trim = LineHeightStyle.Trim.Both
 					)
 				),
 				textAlign = TextAlign.Center,
@@ -62,57 +63,46 @@ fun LegendComponent(modifier: Modifier = Modifier) {
 			)
 		}
 
-		// Используем weight(1f) вместо fillMaxSize(), чтобы Row заняла ровно оставшееся место
-		Row(modifier = Modifier.weight(1f)) {
-			// Левая половина
-			Column(
-				modifier = Modifier
-					.fillMaxHeight()
-					.weight(0.5f)
-					//.background(Color.Yellow)
-					.padding(horizontal = 8.dp)
-			) {
-				LegendItem(
-					color = CompatLevel.IDEAL.toColor(),
-					text = "идеальная",
-					modifier = Modifier.weight(1f)
-				)
-				LegendItem(
-					color = CompatLevel.HIGH.toColor(),
-					text = "высокая",
-					modifier = Modifier.weight(1f)
-				)
-				LegendItem(
-					color = CompatLevel.NORMAL.toColor(),
-					text = "нормальная",
-					modifier = Modifier.weight(1f)
-				)
-			}
+		// 2. Первый ряд легенды
+		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+			LegendItem(
+				color = CompatLevel.IDEAL.toColor(),
+				text = "идеальная",
+				modifier = Modifier.weight(0.5f)
+			)
+			LegendItem(
+				color = CompatLevel.ACCEPTABLE.toColor(),
+				text = "приемлемая",
+				modifier = Modifier.weight(0.5f)
+			)
+		}
 
-			// Правая половина
-			Column(
-				modifier = Modifier
-					.fillMaxHeight()
-					.weight(0.5f)
-					//.background(Color.Magenta)
-					.padding(horizontal = 8.dp)
-			) {
-				LegendItem(
-					color = CompatLevel.ACCEPTABLE.toColor(),
-					text = "приемлемая",
-					modifier = Modifier.weight(1f)
-				)
-				LegendItem(
-					color = CompatLevel.LOW.toColor(),
-					text = "низкая",
-					modifier = Modifier.weight(1f)
-				)
-				LegendItem(
-					color = CompatLevel.VERY_LOW.toColor(),
-					text = "очень низкая",
-					modifier = Modifier.weight(1f)
-				)
-			}
+		// 3. Второй ряд легенды
+		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+			LegendItem(
+				color = CompatLevel.HIGH.toColor(),
+				text = "высокая",
+				modifier = Modifier.weight(0.5f)
+			)
+			LegendItem(
+				color = CompatLevel.LOW.toColor(),
+				text = "низкая",
+				modifier = Modifier.weight(0.5f)
+			)
+		}
+
+		// 4. Третий ряд легенды
+		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+			LegendItem(
+				color = CompatLevel.NORMAL.toColor(),
+				text = "нормальная",
+				modifier = Modifier.weight(0.5f)
+			)
+			LegendItem(
+				color = CompatLevel.VERY_LOW.toColor(),
+				text = "очень низкая",
+				modifier = Modifier.weight(0.5f)
+			)
 		}
 	}
 }
