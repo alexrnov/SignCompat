@@ -56,7 +56,7 @@ fun GenderComponent(
 			onGenderSelected = onUserGenderSelected,
 			modifier = Modifier
 				.weight(0.5f)
-				.padding(end = 4.dp)
+				//.padding(end = 4.dp)
 				.background(Color.Red)
 		)
 
@@ -66,7 +66,7 @@ fun GenderComponent(
 			onGenderSelected = onTargetGenderSelected,
 			modifier = Modifier
 				.weight(0.5f)
-				.padding(start = 4.dp)
+				//.padding(start = 4.dp)
 				.background(Color.Blue)
 		)
 	}
