@@ -8,14 +8,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Female
+import androidx.compose.material.icons.filled.Male
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -114,17 +121,17 @@ fun GenderSelector(
 						modifier = Modifier
 							.fillMaxSize()
 							.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape)
-							.padding(start = 5.dp, end = 3.dp), // <-- Добавляем отступ от левого края
+							.padding(start = 5.dp, end = 3.dp),
 						verticalAlignment = Alignment.CenterVertically,
-						horizontalArrangement = Arrangement.Start // <-- Выравниваем содержимое по левому краю
+						horizontalArrangement = Arrangement.Start
 					) {
+						// 1. Сначала задаем размер круга с учетом высоты, и только потом отступ справа
 						Box(
 							modifier = Modifier
-								.padding(end = 5.dp)
-								.fillMaxHeight(0.80f)
-								.aspectRatio(1f)
+								.fillMaxHeight(0.75f) // Чуть уменьшили до 0.75f, чтобы на узких экранах оставалось место для текста
+								.aspectRatio(1f, matchHeightConstraintsFirst = true) // Приоритет высоты, чтобы круг не сплющило
 								.background(color = genderButton.ringColor, shape = CircleShape)
-								.padding(4.dp),
+								.padding(3.dp), // Уменьшили толщину кольца для малых экранов
 							contentAlignment = Alignment.Center
 						) {
 							Box(
@@ -133,16 +140,23 @@ fun GenderSelector(
 									.background(color = Color.White, shape = CircleShape),
 								contentAlignment = Alignment.Center
 							) {
-								//Text(text = genderButton.icon, fontSize = 14.sp)
+								Icon(
+									imageVector = if (genderButton.type == Gender.MALE) Icons.Default.Male else Icons.Default.Female,
+									contentDescription = genderButton.name,
+									modifier = Modifier.size(16.dp), // Жестко в dp, не зависит от настроек шрифта
+									tint = Color.Black // Или нужный вам цвет
+								)
 							}
 						}
+
+						Spacer(modifier = Modifier.width(5.dp)) // Вынесли отступ в Spacer для надежности
 
 						Text(
 							text = genderButton.name,
 							maxLines = 1,
 							softWrap = false,
 							overflow = TextOverflow.Ellipsis,
-							style = MaterialTheme.typography.labelSmall,
+							style = MaterialTheme.typography.labelSmall
 						)
 					}
 				}
@@ -154,11 +168,10 @@ fun GenderSelector(
 data class GenderButton(
 	val type: Gender,
 	val name: String,
-	val icon: String,
 	val ringColor: Color
 )
 
 val genders = listOf(
-	GenderButton(Gender.MALE, "Male", "♂️", Gender.MALE.toColor()),
-	GenderButton(Gender.FEMALE, "Female", "♀️", Gender.FEMALE.toColor())
+	GenderButton(Gender.MALE, "Male", Gender.MALE.toColor()),
+	GenderButton(Gender.FEMALE, "Female", Gender.FEMALE.toColor())
 )

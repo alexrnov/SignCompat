@@ -1,13 +1,12 @@
 package alexrnov.signcompat.presentation.components
 
-import alexrnov.signcompat.domain.usecase.Person
 import alexrnov.signcompat.domain.usecase.ZodiacSign
 import alexrnov.signcompat.presentation.getZodiacSigns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,20 +20,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -47,12 +45,12 @@ fun SignComponent(
 	val signs = remember { getZodiacSigns() }
 
 	val rows = remember(signs) { signs.chunked(3) }
-
+	val fixedIconSize = 14.dp.nonScaledSp
 	val whiteEmojiStyle = TextStyle(
 		color = Color.White,
 		platformStyle = PlatformTextStyle(emojiSupportMatch = EmojiSupportMatch.None)
 	)
-
+	val density = LocalDensity.current
 	val dividerColor = Color.LightGray
 
 	Column(
@@ -85,18 +83,30 @@ fun SignComponent(
 						Row(
 							modifier = Modifier
 								.fillMaxSize()
-								.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape),
+								.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape)
+								.padding(start = 5.dp)
+							,
 							verticalAlignment = Alignment.CenterVertically
 						) {
-							Box(
+							BoxWithConstraints(
 								modifier = Modifier
-									.padding(start = 5.dp)
 									.fillMaxHeight(0.6f)
-									.aspectRatio(1f)
+									.aspectRatio(1f, matchHeightConstraintsFirst = true)
 									.background(color = Color(0xFF8E24AA), shape = CircleShape),
 								contentAlignment = Alignment.Center
 							) {
-								Text(text = sign.icon, style = whiteEmojiStyle, fontSize = 14.sp)
+								// constraints.maxHeight.toSp() в Density сам нейтрализует fontScale!
+								val adaptiveIconSize = with(density) {
+									(constraints.maxHeight * 0.65f).toSp()
+								}
+
+								Text(
+									text = sign.icon,
+									style = whiteEmojiStyle.copy(
+										fontSize = adaptiveIconSize,
+										lineHeight = adaptiveIconSize
+									)
+								)
 							}
 
 							// Убрали лишний Box, растянули Column на всю высоту ячейки
@@ -163,3 +173,9 @@ data class Sign(
 	val icon: String,
 	val period: String
 )
+
+val Dp.nonScaledSp: TextUnit
+	@Composable
+	get() = with(LocalDensity.current) {
+		(this@nonScaledSp.toPx() / fontScale).toSp()
+	}
