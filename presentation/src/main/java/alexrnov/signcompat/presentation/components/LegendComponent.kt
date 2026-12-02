@@ -24,6 +24,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,76 +35,90 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun LegendComponent(modifier: Modifier = Modifier) {
-	Column(
-		modifier = modifier.fillMaxWidth(),
-		verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
-	) {
-		// 1. Заголовок
-		Box(
-			modifier = Modifier.fillMaxWidth(),
-			contentAlignment = Alignment.Center,
+fun LegendComponent(
+	modifier: Modifier = Modifier,
+	maxFontScale: Float = 1.15f // Ограничиваем рост шрифта до 115%
+) {
+	val currentDensity = LocalDensity.current
+	val limitedDensity = remember(currentDensity, maxFontScale) {
+		Density(
+			density = currentDensity.density,
+			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
+		)
+	}
+
+	CompositionLocalProvider(LocalDensity provides limitedDensity) {
+		Column(
+			modifier = modifier.fillMaxWidth(),
+			verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
 		) {
-			Text(
-				text = "Совместимость",
-				style = MaterialTheme.typography.titleMedium.copy(
-					platformStyle = PlatformTextStyle(includeFontPadding = false),
-					lineHeightStyle = LineHeightStyle(
-						alignment = LineHeightStyle.Alignment.Center,
-						trim = LineHeightStyle.Trim.Both
-					)
-				),
-				textAlign = TextAlign.Center,
-				overflow = TextOverflow.Ellipsis,
-				maxLines = 1,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-			)
-		}
+			// 1. Заголовок
+			Box(
+				modifier = Modifier.fillMaxWidth(),
+				contentAlignment = Alignment.Center,
+			) {
+				Text(
+					text = "Совместимость",
+					style = MaterialTheme.typography.titleMedium.copy(
+						platformStyle = PlatformTextStyle(includeFontPadding = false),
+						lineHeightStyle = LineHeightStyle(
+							alignment = LineHeightStyle.Alignment.Center,
+							trim = LineHeightStyle.Trim.Both
+						)
+					),
+					textAlign = TextAlign.Center,
+					overflow = TextOverflow.Ellipsis,
+					maxLines = 1,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+				)
+			}
 
-		// 2. Первый ряд легенды
-		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-			LegendItem(
-				color = CompatLevel.IDEAL.toColor(),
-				text = "идеальная",
-				modifier = Modifier.weight(0.5f)
-			)
-			LegendItem(
-				color = CompatLevel.ACCEPTABLE.toColor(),
-				text = "приемлемая",
-				modifier = Modifier.weight(0.5f)
-			)
-		}
+			// 2. Первый ряд легенды
+			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+				LegendItem(
+					color = CompatLevel.IDEAL.toColor(),
+					text = "идеальная",
+					modifier = Modifier.weight(0.5f)
+				)
+				LegendItem(
+					color = CompatLevel.ACCEPTABLE.toColor(),
+					text = "приемлемая",
+					modifier = Modifier.weight(0.5f)
+				)
+			}
 
-		// 3. Второй ряд легенды
-		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-			LegendItem(
-				color = CompatLevel.HIGH.toColor(),
-				text = "высокая",
-				modifier = Modifier.weight(0.5f)
-			)
-			LegendItem(
-				color = CompatLevel.LOW.toColor(),
-				text = "низкая",
-				modifier = Modifier.weight(0.5f)
-			)
-		}
+			// 3. Второй ряд легенды
+			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+				LegendItem(
+					color = CompatLevel.HIGH.toColor(),
+					text = "высокая",
+					modifier = Modifier.weight(0.5f)
+				)
+				LegendItem(
+					color = CompatLevel.LOW.toColor(),
+					text = "низкая",
+					modifier = Modifier.weight(0.5f)
+				)
+			}
 
-		// 4. Третий ряд легенды
-		Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-			LegendItem(
-				color = CompatLevel.NORMAL.toColor(),
-				text = "нормальная",
-				modifier = Modifier.weight(0.5f)
-			)
-			LegendItem(
-				color = CompatLevel.VERY_LOW.toColor(),
-				text = "очень низкая",
-				modifier = Modifier.weight(0.5f)
-			)
+			// 4. Третий ряд легенды
+			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+				LegendItem(
+					color = CompatLevel.NORMAL.toColor(),
+					text = "нормальная",
+					modifier = Modifier.weight(0.5f)
+				)
+				LegendItem(
+					color = CompatLevel.VERY_LOW.toColor(),
+					text = "очень низкая",
+					modifier = Modifier.weight(0.5f)
+				)
+			}
 		}
 	}
 }

@@ -31,8 +31,6 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -45,7 +43,7 @@ fun SignComponent(
 	val signs = remember { getZodiacSigns() }
 
 	val rows = remember(signs) { signs.chunked(3) }
-	val fixedIconSize = 14.dp.nonScaledSp
+
 	val whiteEmojiStyle = TextStyle(
 		color = Color.White,
 		platformStyle = PlatformTextStyle(emojiSupportMatch = EmojiSupportMatch.None)
@@ -95,7 +93,6 @@ fun SignComponent(
 									.background(color = Color(0xFF8E24AA), shape = CircleShape),
 								contentAlignment = Alignment.Center
 							) {
-								// constraints.maxHeight.toSp() в Density сам нейтрализует fontScale!
 								val adaptiveIconSize = with(density) {
 									(constraints.maxHeight * 0.65f).toSp()
 								}
@@ -173,9 +170,3 @@ data class Sign(
 	val icon: String,
 	val period: String
 )
-
-val Dp.nonScaledSp: TextUnit
-	@Composable
-	get() = with(LocalDensity.current) {
-		(this@nonScaledSp.toPx() / fontScale).toSp()
-	}
