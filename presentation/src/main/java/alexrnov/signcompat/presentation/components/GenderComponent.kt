@@ -27,12 +27,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -42,33 +46,42 @@ fun GenderComponent(
 	targetGender: Gender,
 	onUserGenderSelected: (Gender) -> Unit,
 	onTargetGenderSelected: (Gender) -> Unit,
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	maxFontScale: Float = 1.15f // Ограничиваем рост шрифта для заголовков и кнопок пола
 ) {
-	Row(
-		modifier = modifier
-			.fillMaxWidth()
-			.wrapContentHeight()
-			.background(Color.Magenta)
-	) {
-		GenderSelector(
-			title = "Мой пол",
-			selectedGender = userGender,
-			onGenderSelected = onUserGenderSelected,
-			modifier = Modifier
-				.weight(0.5f)
-				//.padding(end = 4.dp)
-				.background(Color.Red)
+	val currentDensity = LocalDensity.current
+	val limitedDensity = remember(currentDensity, maxFontScale) {
+		Density(
+			density = currentDensity.density,
+			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
 		)
+	}
 
-		GenderSelector(
-			title = "Пол других знаков",
-			selectedGender = targetGender,
-			onGenderSelected = onTargetGenderSelected,
-			modifier = Modifier
-				.weight(0.5f)
-				//.padding(start = 4.dp)
-				.background(Color.Blue)
-		)
+	CompositionLocalProvider(LocalDensity provides limitedDensity) {
+		Row(
+			modifier = modifier
+				.fillMaxWidth()
+				.wrapContentHeight()
+				.background(Color.Magenta)
+		) {
+			GenderSelector(
+				title = "Мой пол",
+				selectedGender = userGender,
+				onGenderSelected = onUserGenderSelected,
+				modifier = Modifier
+					.weight(0.5f)
+					.background(Color.Red)
+			)
+
+			GenderSelector(
+				title = "Пол других знаков",
+				selectedGender = targetGender,
+				onGenderSelected = onTargetGenderSelected,
+				modifier = Modifier
+					.weight(0.5f)
+					.background(Color.Blue)
+			)
+		}
 	}
 }
 
@@ -90,11 +103,6 @@ fun GenderSelector(
 			maxLines = 1,
 			overflow = TextOverflow.Ellipsis, // Сработает, если текст не влезет даже при labelSmall
 			style = MaterialTheme.typography.labelLarge,
-			autoSize = TextAutoSize.StepBased(
-				minFontSize = MaterialTheme.typography.labelMedium.fontSize,
-				maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
-				stepSize = 0.5.sp
-			),
 			textAlign = TextAlign.Center,
 			modifier = Modifier.fillMaxWidth()
 		)

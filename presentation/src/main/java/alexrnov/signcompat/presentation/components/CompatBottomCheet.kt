@@ -22,12 +22,16 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -37,7 +41,8 @@ fun CompatibilityBottomSheet(
 	isTablet: Boolean,
 	isLandscape: Boolean,
 	pairDetails: SelectedPairDetails,
-	onDismiss: () -> Unit
+	onDismiss: () -> Unit,
+	maxFontScale: Float = 1.15f // Для читаемого текста с прокруткой можно оставить до 130%
 ) {
 	val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 	val scrollState = rememberScrollState()
@@ -47,52 +52,63 @@ fun CompatibilityBottomSheet(
 		sheetState = sheetState,
 		modifier = Modifier.statusBarsPadding(),
 		contentWindowInsets = {
-			WindowInsets.navigationBars // Шторка не заходит на статус-бар
-				.only(WindowInsetsSides.Bottom) // Берем только нижний отступ, игнорируя боковые панели и вырезы (чтобы горизонтальные отступы не сбивались в альбомной ориентации)
+			WindowInsets.navigationBars
+				.only(WindowInsetsSides.Bottom)
 		},
 		sheetMaxWidth = if (isLandscape) 500.dp else BottomSheetDefaults.SheetMaxWidth,
 		containerColor = MaterialTheme.colorScheme.surface,
 		dragHandle = { BottomSheetDefaults.DragHandle() }
 	) {
-		Column(
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(horizontal = horizontalPadding(isTablet))
-				.padding(bottom = verticalPadding(isLandscape, isTablet)),
-			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.spacedBy(16.dp)
-		) {
-			// Прокручиваемая область для текста
-			Box(
-				modifier = Modifier
-					.weight(1f, fill = false) // Ключевой параметр: сжимается под короткий текст, но ограничивает длинный
-					.verticalScroll(scrollState)
-			) {
-				Text(
-					text = pairDetails.description,
-					style = MaterialTheme.typography.bodyMedium.copy(
-						hyphens = Hyphens.Auto,
-						lineBreak = LineBreak(
-							strategy = LineBreak.Strategy.HighQuality,
-							strictness = LineBreak.Strictness.Strict,
-							wordBreak = LineBreak.WordBreak.Default
-						),
-						platformStyle = PlatformTextStyle(includeFontPadding = false)
-					),
-					color = MaterialTheme.colorScheme.onSurfaceVariant,
-					textAlign = TextAlign.Justify,
-					modifier = Modifier.fillMaxWidth()
-				)
-			}
+		// Обязательно внутри ModalBottomSheet, так как шторка рендерится в отдельном окне
+		val currentDensity = LocalDensity.current
+		val limitedDensity = remember(currentDensity, maxFontScale) {
+			Density(
+				density = currentDensity.density,
+				fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
+			)
+		}
 
-			// Зафиксированная кнопка внизу
-			Button(
-				onClick = onDismiss,
+		CompositionLocalProvider(LocalDensity provides limitedDensity) {
+			Column(
 				modifier = Modifier
-					.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
 					.fillMaxWidth()
+					.padding(horizontal = horizontalPadding(isTablet))
+					.padding(bottom = verticalPadding(isLandscape, isTablet)),
+				horizontalAlignment = Alignment.CenterHorizontally,
+				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
-				Text("Ok")
+				// Прокручиваемая область для текста
+				Box(
+					modifier = Modifier
+						.weight(1f, fill = false)
+						.verticalScroll(scrollState)
+				) {
+					Text(
+						text = pairDetails.description,
+						style = MaterialTheme.typography.bodyMedium.copy(
+							hyphens = Hyphens.Auto,
+							lineBreak = LineBreak(
+								strategy = LineBreak.Strategy.HighQuality,
+								strictness = LineBreak.Strictness.Strict,
+								wordBreak = LineBreak.WordBreak.Default
+							),
+							platformStyle = PlatformTextStyle(includeFontPadding = false)
+						),
+						color = MaterialTheme.colorScheme.onSurfaceVariant,
+						textAlign = TextAlign.Justify,
+						modifier = Modifier.fillMaxWidth()
+					)
+				}
+
+				// Зафиксированная кнопка внизу
+				Button(
+					onClick = onDismiss,
+					modifier = Modifier
+						.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
+						.fillMaxWidth()
+				) {
+					Text("Ok")
+				}
 			}
 		}
 	}
