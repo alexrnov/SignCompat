@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -109,6 +110,7 @@ fun GenderSelector(
 
 		Row(
 			modifier = Modifier.fillMaxWidth()
+				.heightIn(max = 72.dp)
 		) {
 			genders.forEach { genderButton ->
 				val isSelected = selectedGender == genderButton.type
@@ -151,7 +153,7 @@ fun GenderSelector(
 								Icon(
 									imageVector = if (genderButton.type == Gender.MALE) Icons.Default.Male else Icons.Default.Female,
 									contentDescription = genderButton.name,
-									modifier = Modifier.size(16.dp), // Жестко в dp, не зависит от настроек шрифта
+									modifier = Modifier.size(18.dp), // Жестко в dp, не зависит от настроек шрифта
 									tint = Color.Black // Или нужный вам цвет
 								)
 							}

@@ -53,31 +53,34 @@ fun LegendComponent(
 	}
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
+		// 1. Заголовок
+		Box(
+			modifier = Modifier.fillMaxWidth()
+				.background(Color.LightGray)
+			,
+			contentAlignment = Alignment.Center,
+		) {
+			Text(
+				text = "Совместимость",
+				style = MaterialTheme.typography.titleMedium.copy(
+					platformStyle = PlatformTextStyle(includeFontPadding = false),
+					lineHeightStyle = LineHeightStyle(
+						alignment = LineHeightStyle.Alignment.Center,
+						trim = LineHeightStyle.Trim.Both
+					)
+				),
+				textAlign = TextAlign.Center,
+				overflow = TextOverflow.Ellipsis,
+				maxLines = 1,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+			)
+		}
 		Column(
-			modifier = modifier.fillMaxWidth(),
+			modifier = modifier.fillMaxWidth()
+				.background(Color.Green)
+			,
 			verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
 		) {
-			// 1. Заголовок
-			Box(
-				modifier = Modifier.fillMaxWidth(),
-				contentAlignment = Alignment.Center,
-			) {
-				Text(
-					text = "Совместимость",
-					style = MaterialTheme.typography.titleMedium.copy(
-						platformStyle = PlatformTextStyle(includeFontPadding = false),
-						lineHeightStyle = LineHeightStyle(
-							alignment = LineHeightStyle.Alignment.Center,
-							trim = LineHeightStyle.Trim.Both
-						)
-					),
-					textAlign = TextAlign.Center,
-					overflow = TextOverflow.Ellipsis,
-					maxLines = 1,
-					color = MaterialTheme.colorScheme.onSurfaceVariant,
-				)
-			}
-
 			// 2. Первый ряд легенды
 			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
 				LegendItem(

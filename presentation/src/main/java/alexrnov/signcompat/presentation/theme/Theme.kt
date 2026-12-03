@@ -280,3 +280,24 @@ fun adaptiveTypography(isTab: Boolean): Typography {
         )
     )
 }
+
+/*
+
+ fun adaptiveTypography(isExpandedWidth: Boolean): Typography {
+    val defaultTypography = Typography() // Сохраняем все дефолтные настройки Material 3
+    val scale = if (isExpandedWidth) 1.15f else 1f // Единый коэффициент или точечные правки
+
+    return defaultTypography.copy(
+        titleMedium = defaultTypography.titleMedium.copy(
+            fontSize = if (isExpandedWidth) 19.sp else 17.sp,
+            lineHeight = if (isExpandedWidth) 26.sp else 24.sp, // Обязательно увеличиваем lineHeight
+            fontWeight = FontWeight.Medium
+        ),
+        bodyMedium = defaultTypography.bodyMedium.copy(
+            fontSize = if (isExpandedWidth) 18.sp else 16.sp,
+            lineHeight = if (isExpandedWidth) 24.sp else 22.sp
+        )
+    )
+}
+
+ */
