@@ -108,7 +108,8 @@ fun GenderSelector(
 			textAlign = TextAlign.Center,
 			overflow = TextOverflow.Ellipsis,
 			maxLines = 1,
-			modifier = Modifier.fillMaxWidth()
+			modifier = Modifier.fillMaxWidth(),
+			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
 		Row(
