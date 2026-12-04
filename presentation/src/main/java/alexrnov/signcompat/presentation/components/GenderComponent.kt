@@ -35,6 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
@@ -60,27 +63,20 @@ fun GenderComponent(
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		Row(
-			modifier = modifier
-				.fillMaxWidth()
-				.wrapContentHeight()
-				.background(Color.Magenta)
+			modifier = modifier.fillMaxWidth().wrapContentHeight()
 		) {
 			GenderSelector(
 				title = "Мой пол",
 				selectedGender = userGender,
 				onGenderSelected = onUserGenderSelected,
-				modifier = Modifier
-					.weight(0.5f)
-					.background(Color.Red)
+				modifier = Modifier.weight(0.5f)
 			)
 
 			GenderSelector(
 				title = "Пол других знаков",
 				selectedGender = targetGender,
 				onGenderSelected = onTargetGenderSelected,
-				modifier = Modifier
-					.weight(0.5f)
-					.background(Color.Blue)
+				modifier = Modifier.weight(0.5f)
 			)
 		}
 	}
@@ -101,10 +97,17 @@ fun GenderSelector(
 	) {
 		Text(
 			text = title,
-			maxLines = 1,
-			overflow = TextOverflow.Ellipsis, // Сработает, если текст не влезет даже при labelSmall
-			style = MaterialTheme.typography.labelLarge,
+			fontWeight = FontWeight.Bold,
+			style = MaterialTheme.typography.titleSmall.copy(
+				platformStyle = PlatformTextStyle(includeFontPadding = false),
+				lineHeightStyle = LineHeightStyle(
+					alignment = LineHeightStyle.Alignment.Center,
+					trim = LineHeightStyle.Trim.Both
+				)
+			),
 			textAlign = TextAlign.Center,
+			overflow = TextOverflow.Ellipsis,
+			maxLines = 1,
 			modifier = Modifier.fillMaxWidth()
 		)
 

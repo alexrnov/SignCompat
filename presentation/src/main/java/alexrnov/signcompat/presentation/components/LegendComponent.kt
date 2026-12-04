@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -62,7 +63,8 @@ fun LegendComponent(
 		) {
 			Text(
 				text = "Совместимость",
-				style = MaterialTheme.typography.titleMedium.copy(
+				fontWeight = FontWeight.Bold,
+				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
 					lineHeightStyle = LineHeightStyle(
 						alignment = LineHeightStyle.Alignment.Center,

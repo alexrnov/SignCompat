@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,7 +31,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -59,6 +62,8 @@ fun SignComponent(
 		)
 	}
 	val dividerColor = Color.LightGray
+
+	SignTitle()
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		Column(
@@ -170,6 +175,40 @@ fun SignComponent(
 					}
 				}
 			}
+		}
+	}
+}
+
+@Composable
+fun SignTitle(maxFontScale: Float = 1.15f) {
+	val currentDensity = LocalDensity.current
+	val limitedDensity = remember(currentDensity, maxFontScale) {
+		Density(
+			density = currentDensity.density,
+			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
+		)
+	}
+
+	CompositionLocalProvider(LocalDensity provides limitedDensity) {
+		Box(
+			modifier = Modifier.fillMaxWidth(),
+			contentAlignment = Alignment.Center
+		) {
+			Text(
+				text = "Мой зодиакальный знак",
+				fontWeight = FontWeight.Bold,
+				style = MaterialTheme.typography.titleSmall.copy(
+					platformStyle = PlatformTextStyle(includeFontPadding = false),
+					lineHeightStyle = LineHeightStyle(
+						alignment = LineHeightStyle.Alignment.Center,
+						trim = LineHeightStyle.Trim.Both
+					)
+				),
+				textAlign = TextAlign.Center,
+				overflow = TextOverflow.Ellipsis,
+				maxLines = 1,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+			)
 		}
 	}
 }
