@@ -178,7 +178,7 @@ fun SignComponent(
 @Composable
 fun SignTitle() {
 	Box(
-		modifier = Modifier.fillMaxWidth(),
+		modifier = Modifier.fillMaxWidth().padding(bottom = 1.dp),
 		contentAlignment = Alignment.Center
 	) {
 		Text(

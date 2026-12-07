@@ -66,7 +66,6 @@ fun GenderComponent(
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		Row(
-			// IntrinsicSize.Min позволяет VerticalDivider занять ровно высоту соседей
 			modifier = modifier
 				.fillMaxWidth()
 				.height(IntrinsicSize.Min),
@@ -81,10 +80,10 @@ fun GenderComponent(
 
 			VerticalDivider(
 				modifier = Modifier
-					.fillMaxHeight()
-					.padding(vertical = 4.dp), // Опциональный отступ сверху и снизу
+					.fillMaxHeight(),
+					//.padding(vertical = 4.dp),
 				thickness = 1.dp,
-				color = Color.LightGray // Или MaterialTheme.colorScheme.outlineVariant
+				color = Color.LightGray
 			)
 
 			GenderSelector(
@@ -127,18 +126,20 @@ fun GenderSelector(
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
-		// 1. Убрали fillMaxWidth(), добавили wrapContentWidth() и центрирование
+		Spacer(modifier = Modifier.height(1.dp))
+
 		Row(
 			modifier = Modifier
 				.wrapContentWidth()
-				.height(48.dp), // Лучше задать конкретную высоту вместо max = 72.dp, чтобы fillMaxHeight(0.75f) у круга работал предсказуемо
-			horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally) // Добавили отступ между кнопками (при желании можно убрать)
+				.height(48.dp)
+				.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape),
+			horizontalArrangement = Arrangement.Center,
+			verticalAlignment = Alignment.CenterVertically
 		) {
-			genders.forEach { genderButton ->
+			genders.forEachIndexed { index, genderButton ->
 				val isSelected = selectedGender == genderButton.type
 
 				Surface(
-					// 2. Убрали weight(0.5f), поставили wrapContentWidth()
 					modifier = Modifier
 						.wrapContentWidth()
 						.fillMaxHeight(),
@@ -151,12 +152,10 @@ fun GenderSelector(
 					onClick = { onGenderSelected(genderButton.type) }
 				) {
 					Row(
-						// 3. Заменили fillMaxSize() на wrapContentWidth().fillMaxHeight()
 						modifier = Modifier
 							.wrapContentWidth()
 							.fillMaxHeight()
-							.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape)
-							.padding(horizontal = 10.dp), // Сделали симметричные отступы по бокам для аккуратного вида
+							.padding(horizontal = 10.dp),
 						verticalAlignment = Alignment.CenterVertically,
 						horizontalArrangement = Arrangement.Center
 					) {
@@ -189,10 +188,18 @@ fun GenderSelector(
 							text = genderButton.name,
 							maxLines = 1,
 							softWrap = false,
-							overflow = TextOverflow.Ellipsis,
-							style = MaterialTheme.typography.labelSmall
+							style = MaterialTheme.typography.labelLarge,
+							fontWeight = FontWeight.SemiBold
 						)
 					}
+				}
+
+				if (index < genders.lastIndex) {
+					VerticalDivider(
+						modifier = Modifier.fillMaxHeight(),
+						thickness = 0.5.dp,
+						color = dividerColor
+					)
 				}
 			}
 		}
