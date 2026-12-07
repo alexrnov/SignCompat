@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,7 +36,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun SignComponent(
@@ -163,11 +161,6 @@ fun SignComponent(
 													alignment = LineHeightStyle.Alignment.Center,
 													trim = LineHeightStyle.Trim.Both
 												)
-											),
-											autoSize = TextAutoSize.StepBased(
-												minFontSize = 10.sp,
-												maxFontSize = MaterialTheme.typography.bodySmall.fontSize,
-												stepSize = 0.5.sp
 											),
 											color = MaterialTheme.colorScheme.onSurfaceVariant
 										)

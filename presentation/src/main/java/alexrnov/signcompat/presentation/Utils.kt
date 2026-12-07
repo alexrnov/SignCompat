@@ -10,7 +10,7 @@ fun getZodiacSigns() = listOf(
 	Sign(ZodiacSign.ARIES, "Овен", "♈\uFE0E", "21.03-19.04"),
 	Sign(ZodiacSign.TAURUS, "Телец", "♉\uFE0E", "20.04-20.05"),
 	Sign(ZodiacSign.GEMINI, "Близнецы", "♊\uFE0E", "21.05-20.06"),
-	Sign(ZodiacSign.CANCER, "Рак", "♋\uFE0E", "21.06-22.076890"),
+	Sign(ZodiacSign.CANCER, "Рак", "♋\uFE0E", "21.06-22.07"),
 	Sign(ZodiacSign.LEO, "Лев", "♌\uFE0E", "23.07-22.08"),
 	Sign(ZodiacSign.VIRGO, "Дева", "♍\uFE0E", "23.08-22.09"),
 	Sign(ZodiacSign.LIBRA, "Весы", "♎\uFE0E", "23.09-22.10"),
