@@ -182,7 +182,7 @@ fun SignTitle() {
 		contentAlignment = Alignment.Center
 	) {
 		Text(
-			text = "мой зодиакальный знак",
+			text = "Мой зодиакальный знак",
 			fontWeight = FontWeight.Bold,
 			style = MaterialTheme.typography.titleSmall.copy(
 				platformStyle = PlatformTextStyle(includeFontPadding = false),

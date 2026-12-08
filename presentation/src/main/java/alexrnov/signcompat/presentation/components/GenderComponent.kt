@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -51,44 +52,53 @@ fun GenderComponent(
 	onUserGenderSelected: (Gender) -> Unit,
 	onTargetGenderSelected: (Gender) -> Unit,
 	modifier: Modifier = Modifier,
-	maxFontScale: Float = 1.15f // Ограничиваем рост шрифта для заголовков и кнопок пола
+	maxFontScale: Float = 1.15f
 ) {
 	val currentDensity = LocalDensity.current
-	val limitedDensity = remember(currentDensity, maxFontScale) {
-		Density(
-			density = currentDensity.density,
-			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
-		)
-	}
 
-	CompositionLocalProvider(LocalDensity provides limitedDensity) {
-		Row(
-			modifier = modifier
-				.fillMaxWidth()
-				.height(IntrinsicSize.Min),
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			GenderSelector(
-				title = "мой пол",
-				selectedGender = userGender,
-				onGenderSelected = onUserGenderSelected,
-				modifier = Modifier.weight(0.5f)
+	BoxWithConstraints(
+		modifier = modifier.fillMaxWidth(),
+		contentAlignment = Alignment.Center // Центрируем блок внутри выделенного weight(0.25f)
+	) {
+		val isTablet = maxWidth >= 600.dp
+		val scaleFactor = if (isTablet) 1.35f else 1.0f
+
+		val limitedDensity = remember(currentDensity, maxFontScale) {
+			Density(
+				density = currentDensity.density,
+				fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
 			)
+		}
 
-			VerticalDivider(
+		CompositionLocalProvider(LocalDensity provides limitedDensity) {
+			Row(
 				modifier = Modifier
-					.fillMaxHeight(),
-					//.padding(vertical = 4.dp),
-				thickness = 1.dp,
-				color = Color.LightGray
-			)
+					.fillMaxWidth()
+					.height(IntrinsicSize.Min),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				GenderSelector(
+					title = "мой пол",
+					selectedGender = userGender,
+					onGenderSelected = onUserGenderSelected,
+					scaleFactor = scaleFactor,
+					modifier = Modifier.weight(0.5f)
+				)
 
-			GenderSelector(
-				title = "пол др. знаков",
-				selectedGender = targetGender,
-				onGenderSelected = onTargetGenderSelected,
-				modifier = Modifier.weight(0.5f)
-			)
+				VerticalDivider(
+					modifier = Modifier.fillMaxHeight(),
+					thickness = 1.dp,
+					color = Color.LightGray
+				)
+
+				GenderSelector(
+					title = "пол др. знаков",
+					selectedGender = targetGender,
+					onGenderSelected = onTargetGenderSelected,
+					scaleFactor = scaleFactor,
+					modifier = Modifier.weight(0.5f)
+				)
+			}
 		}
 	}
 }
@@ -98,18 +108,38 @@ fun GenderSelector(
 	title: String,
 	selectedGender: Gender,
 	onGenderSelected: (Gender) -> Unit,
+	scaleFactor: Float = 1.0f,
 	modifier: Modifier = Modifier
 ) {
 	val dividerColor = Color.LightGray
 
+	// Масштабируем только саму кнопку и её внутренности
+	val buttonHeight = 48.dp * scaleFactor
+	val horizontalPadding = 10.dp * scaleFactor
+	val iconSize = 22.dp * scaleFactor
+	val ringPadding = 3.dp * scaleFactor
+	val spacerWidth = 6.dp * scaleFactor
+
+	// Стили текста оставляем ровно такими же, как в вашем исходном коде
+	val titleStyle = MaterialTheme.typography.titleSmall
+	val buttonTextStyle = if (scaleFactor > 1f) {
+		// Чуть увеличиваем только подпись внутри кнопки, чтобы она не выглядела мелкой на фоне крупной иконки
+		MaterialTheme.typography.labelLarge.copy(
+			fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.15f
+		)
+	} else {
+		MaterialTheme.typography.labelLarge
+	}
+
 	Column(
 		modifier = modifier,
-		horizontalAlignment = Alignment.CenterHorizontally
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.Center // Гарантируем, что заголовок и кнопки прижаты друг к другу
 	) {
 		Text(
 			text = title,
 			fontWeight = FontWeight.Bold,
-			style = MaterialTheme.typography.titleSmall.copy(
+			style = titleStyle.copy(
 				platformStyle = PlatformTextStyle(includeFontPadding = false),
 				lineHeightStyle = LineHeightStyle(
 					alignment = LineHeightStyle.Alignment.Center,
@@ -123,12 +153,13 @@ fun GenderSelector(
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
+		// Возвращаем исходный минимальный отступ в 1.dp
 		Spacer(modifier = Modifier.height(1.dp))
 
 		Row(
 			modifier = Modifier
 				.wrapContentWidth()
-				.height(48.dp)
+				.height(buttonHeight)
 				.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape),
 			horizontalArrangement = Arrangement.Center,
 			verticalAlignment = Alignment.CenterVertically
@@ -152,7 +183,7 @@ fun GenderSelector(
 						modifier = Modifier
 							.wrapContentWidth()
 							.fillMaxHeight()
-							.padding(horizontal = 10.dp),
+							.padding(horizontal = horizontalPadding),
 						verticalAlignment = Alignment.CenterVertically,
 						horizontalArrangement = Arrangement.Center
 					) {
@@ -161,7 +192,7 @@ fun GenderSelector(
 								.fillMaxHeight(0.75f)
 								.aspectRatio(1f, matchHeightConstraintsFirst = true)
 								.background(color = genderButton.ringColor, shape = CircleShape)
-								.padding(3.dp),
+								.padding(ringPadding),
 							contentAlignment = Alignment.Center
 						) {
 							Box(
@@ -173,19 +204,19 @@ fun GenderSelector(
 								Icon(
 									imageVector = if (genderButton.type == Gender.MALE) Icons.Default.Male else Icons.Default.Female,
 									contentDescription = genderButton.name,
-									modifier = Modifier.size(18.dp),
+									modifier = Modifier.size(iconSize),
 									tint = Color.Black
 								)
 							}
 						}
 
-						Spacer(modifier = Modifier.width(6.dp))
+						Spacer(modifier = Modifier.width(spacerWidth))
 
 						Text(
 							text = genderButton.name,
 							maxLines = 1,
 							softWrap = false,
-							style = MaterialTheme.typography.labelLarge,
+							style = buttonTextStyle,
 							fontWeight = FontWeight.SemiBold
 						)
 					}
