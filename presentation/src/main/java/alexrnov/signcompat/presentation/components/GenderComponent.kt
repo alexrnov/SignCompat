@@ -15,11 +15,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -45,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun GenderComponent(
@@ -72,7 +69,7 @@ fun GenderComponent(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			GenderSelector(
-				title = "Мой пол",
+				title = "мой пол",
 				selectedGender = userGender,
 				onGenderSelected = onUserGenderSelected,
 				modifier = Modifier.weight(0.5f)
@@ -87,7 +84,7 @@ fun GenderComponent(
 			)
 
 			GenderSelector(
-				title = "Пол других знаков",
+				title = "пол др. знаков",
 				selectedGender = targetGender,
 				onGenderSelected = onTargetGenderSelected,
 				modifier = Modifier.weight(0.5f)

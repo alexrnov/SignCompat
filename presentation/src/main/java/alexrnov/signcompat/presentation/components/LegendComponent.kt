@@ -61,7 +61,7 @@ fun LegendComponent(
 			contentAlignment = Alignment.Center,
 		) {
 			Text(
-				text = "Совместимость",
+				text = "совместимость",
 				fontWeight = FontWeight.Bold,
 				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
