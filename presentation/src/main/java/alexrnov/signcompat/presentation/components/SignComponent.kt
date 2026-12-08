@@ -42,7 +42,8 @@ fun SignComponent(
 	selectedSign: ZodiacSign,
 	onSignSelected: (ZodiacSign) -> Unit,
 	modifier: Modifier = Modifier,
-	maxFontScale: Float = 1.15f // Ограничиваем рост шрифта для всего компонента
+	maxFontScale: Float = 1.15f, // Ограничиваем рост шрифта для всего компонента
+	isTablet: Boolean
 ) {
 	val signs = remember { getZodiacSigns() }
 	val rows = remember(signs) { signs.chunked(3) }
@@ -64,7 +65,7 @@ fun SignComponent(
 	// Единый провайдер для заголовка и сетки знаков
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		Column(modifier = modifier.fillMaxWidth()) {
-			SignTitle()
+			SignTitle(isTablet)
 
 			Column(
 				modifier = Modifier
@@ -176,14 +177,13 @@ fun SignComponent(
 }
 
 @Composable
-fun SignTitle() {
+fun SignTitle(isTablet: Boolean) {
 	Box(
-		modifier = Modifier.fillMaxWidth().padding(bottom = 1.dp),
+		modifier = Modifier.fillMaxWidth().padding(bottom = if (isTablet) 4.dp else 1.dp),
 		contentAlignment = Alignment.Center
 	) {
 		Text(
 			text = "Мой зодиакальный знак",
-			fontWeight = FontWeight.Bold,
 			style = MaterialTheme.typography.titleSmall.copy(
 				platformStyle = PlatformTextStyle(includeFontPadding = false),
 				lineHeightStyle = LineHeightStyle(

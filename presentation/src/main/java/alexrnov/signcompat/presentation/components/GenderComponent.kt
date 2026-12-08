@@ -82,7 +82,8 @@ fun GenderComponent(
 					selectedGender = userGender,
 					onGenderSelected = onUserGenderSelected,
 					scaleFactor = scaleFactor,
-					modifier = Modifier.weight(0.5f)
+					modifier = Modifier.weight(0.5f),
+					isTablet = isTablet
 				)
 
 				VerticalDivider(
@@ -96,7 +97,8 @@ fun GenderComponent(
 					selectedGender = targetGender,
 					onGenderSelected = onTargetGenderSelected,
 					scaleFactor = scaleFactor,
-					modifier = Modifier.weight(0.5f)
+					modifier = Modifier.weight(0.5f),
+					isTablet = isTablet
 				)
 			}
 		}
@@ -109,7 +111,8 @@ fun GenderSelector(
 	selectedGender: Gender,
 	onGenderSelected: (Gender) -> Unit,
 	scaleFactor: Float = 1.0f,
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	isTablet: Boolean
 ) {
 	val dividerColor = Color.LightGray
 
@@ -138,7 +141,6 @@ fun GenderSelector(
 	) {
 		Text(
 			text = title,
-			fontWeight = FontWeight.Bold,
 			style = titleStyle.copy(
 				platformStyle = PlatformTextStyle(includeFontPadding = false),
 				lineHeightStyle = LineHeightStyle(
@@ -149,12 +151,11 @@ fun GenderSelector(
 			textAlign = TextAlign.Center,
 			overflow = TextOverflow.Ellipsis,
 			maxLines = 1,
-			modifier = Modifier.fillMaxWidth(),
+			modifier = Modifier.fillMaxWidth().padding(bottom = if (isTablet) 4.dp else 1.dp),
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
-		// Возвращаем исходный минимальный отступ в 1.dp
-		Spacer(modifier = Modifier.height(1.dp))
+		//Spacer(modifier = Modifier.height(4.dp))
 
 		Row(
 			modifier = Modifier

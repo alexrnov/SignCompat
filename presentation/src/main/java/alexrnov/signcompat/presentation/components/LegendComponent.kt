@@ -62,7 +62,6 @@ fun LegendComponent(
 		) {
 			Text(
 				text = "совместимость",
-				fontWeight = FontWeight.Bold,
 				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
 					lineHeightStyle = LineHeightStyle(

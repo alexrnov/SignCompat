@@ -271,9 +271,9 @@ fun AppTheme(
 
 fun adaptiveTypography(isTab: Boolean): Typography {
     return Typography(
-        titleMedium = TextStyle(
-            fontSize = if (isTab) 19.sp else 17.sp,
-            fontWeight = FontWeight.Medium
+        titleSmall = TextStyle(
+            fontSize = if (isTab) 24.sp else 14.sp,
+            fontWeight = if (isTab) FontWeight.SemiBold else FontWeight.Bold
         ),
         bodyMedium = TextStyle(
             fontSize = if (isTab) 18.sp else 16.sp
