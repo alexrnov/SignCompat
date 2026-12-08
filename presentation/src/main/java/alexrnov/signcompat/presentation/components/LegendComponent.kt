@@ -61,7 +61,7 @@ fun LegendComponent(
 			contentAlignment = Alignment.Center,
 		) {
 			Text(
-				text = "совместимость",
+				text = "Совместимость",
 				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
 					lineHeightStyle = LineHeightStyle(
@@ -140,15 +140,17 @@ fun LegendItem(
 		)
 	)
 	val density = LocalDensity.current
-
+	// Вычисляем размеры линии относительно высоты шрифта (например, длина = 2.5 высоты букв, толщина = 0.25)
+	val lineWidth = with(density) { (textStyle.fontSize * 2.5f).toDp() }
+	val lineHeight = with(density) { (textStyle.fontSize * 0.25f).toDp() }
 	Row(
 		modifier = modifier.fillMaxWidth(),
 		verticalAlignment = Alignment.CenterVertically
 	) {
 		Box(
 			modifier = Modifier
-				.width(36.dp)
-				.height(4.dp)
+				.width(lineWidth)
+				.height(lineHeight)
 				.background(color, shape = CircleShape)
 				.alignBy { placeable ->
 					val xHeightCenterPx = with(density) { (textStyle.fontSize * 0.28f).roundToPx() }

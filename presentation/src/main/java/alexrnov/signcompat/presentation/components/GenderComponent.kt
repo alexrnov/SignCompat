@@ -206,7 +206,7 @@ fun GenderSelector(
 									imageVector = if (genderButton.type == Gender.MALE) Icons.Default.Male else Icons.Default.Female,
 									contentDescription = genderButton.name,
 									modifier = Modifier.size(iconSize),
-									tint = Color.Black
+									tint = MaterialTheme.colorScheme.onSurfaceVariant
 								)
 							}
 						}
@@ -218,7 +218,8 @@ fun GenderSelector(
 							maxLines = 1,
 							softWrap = false,
 							style = buttonTextStyle,
-							fontWeight = FontWeight.SemiBold
+							fontWeight = FontWeight.SemiBold,
+							color = MaterialTheme.colorScheme.onSurfaceVariant
 						)
 					}
 				}

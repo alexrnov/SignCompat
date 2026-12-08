@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -55,7 +56,10 @@ fun CompatibilityBottomSheet(
 			WindowInsets.navigationBars
 				.only(WindowInsetsSides.Bottom)
 		},
-		sheetMaxWidth = if (isLandscape) 500.dp else BottomSheetDefaults.SheetMaxWidth,
+		sheetMaxWidth = when {
+			isTablet -> if (isLandscape) 700.dp else BottomSheetDefaults.SheetMaxWidth
+			else -> if (isLandscape) 500.dp else BottomSheetDefaults.SheetMaxWidth
+		},
 		containerColor = MaterialTheme.colorScheme.surface,
 		dragHandle = { BottomSheetDefaults.DragHandle() }
 	) {
@@ -107,7 +111,11 @@ fun CompatibilityBottomSheet(
 						.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
 						.fillMaxWidth()
 				) {
-					Text("Ok")
+					Text(
+						text = "ok",
+						style = MaterialTheme.typography.titleSmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant
+					)
 				}
 			}
 		}
@@ -115,12 +123,12 @@ fun CompatibilityBottomSheet(
 }
 
 fun horizontalPadding(isTablet: Boolean): Dp {
-	return if (isTablet) 16.dp else 16.dp
+	return if (isTablet) 36.dp else 16.dp
 }
 
 fun verticalPadding(isLandscape: Boolean, isTablet: Boolean): Dp {
 	return when {
-		isLandscape -> if (isTablet) 42.dp else 8.dp
-		else -> if (isTablet) 48.dp else 0.dp
+		isLandscape -> if (isTablet) 28.dp else 8.dp
+		else -> if (isTablet) 28.dp else 0.dp
 	}
 }

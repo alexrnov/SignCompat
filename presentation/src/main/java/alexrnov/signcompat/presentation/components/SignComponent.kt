@@ -179,7 +179,10 @@ fun SignComponent(
 @Composable
 fun SignTitle(isTablet: Boolean) {
 	Box(
-		modifier = Modifier.fillMaxWidth().padding(bottom = if (isTablet) 4.dp else 1.dp),
+		modifier = Modifier.fillMaxWidth().padding(
+			top = if (isTablet) 10.dp else 0.dp,
+			bottom = if (isTablet) 4.dp else 1.dp
+		),
 		contentAlignment = Alignment.Center
 	) {
 		Text(

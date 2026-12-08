@@ -275,8 +275,18 @@ fun adaptiveTypography(isTab: Boolean): Typography {
             fontSize = if (isTab) 24.sp else 14.sp,
             fontWeight = if (isTab) FontWeight.SemiBold else FontWeight.Bold
         ),
+        titleLarge = TextStyle(
+            fontSize = if (isTab) 36.sp else 22.sp,
+        ),
+        labelLarge = TextStyle(
+            fontSize = if (isTab) 24.sp else 14.sp,
+            fontWeight = if (isTab) FontWeight.Medium else FontWeight.SemiBold
+        ),
+        bodySmall = TextStyle(
+            fontSize = if (isTab) 20.sp else 12.sp,
+        ),
         bodyMedium = TextStyle(
-            fontSize = if (isTab) 18.sp else 16.sp
+            fontSize = if (isTab) 24.sp else 16.sp
         )
     )
 }
