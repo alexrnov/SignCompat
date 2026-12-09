@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -116,6 +117,8 @@ fun GenderSelector(
 ) {
 	val dividerColor = Color.LightGray
 
+	val minButtonWidth = if (isTablet) 120.dp else 0.dp
+
 	// Масштабируем только саму кнопку и её внутренности
 	val buttonHeight = 48.dp * scaleFactor
 	val horizontalPadding = 10.dp * scaleFactor
@@ -170,7 +173,8 @@ fun GenderSelector(
 
 				Surface(
 					modifier = Modifier
-						.wrapContentWidth()
+						//.wrapContentWidth()
+						.widthIn(min = minButtonWidth)
 						.fillMaxHeight(),
 					shape = RectangleShape,
 					color = if (isSelected) {
