@@ -60,7 +60,8 @@ fun CompatibilityBottomSheet(
 			isTablet -> if (isLandscape) 700.dp else BottomSheetDefaults.SheetMaxWidth
 			else -> if (isLandscape) 500.dp else BottomSheetDefaults.SheetMaxWidth
 		},
-		containerColor = MaterialTheme.colorScheme.surface,
+		//containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+		containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
 		dragHandle = { BottomSheetDefaults.DragHandle() }
 	) {
 		// Обязательно внутри ModalBottomSheet, так как шторка рендерится в отдельном окне
@@ -111,8 +112,8 @@ fun CompatibilityBottomSheet(
 						.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
 						.fillMaxWidth(),
 					colors = ButtonDefaults.buttonColors(
-						containerColor = MaterialTheme.colorScheme.secondaryContainer,
-						contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+						containerColor = MaterialTheme.colorScheme.primary,
+						contentColor = MaterialTheme.colorScheme.onPrimary
 					)
 				) {
 					Text(

@@ -55,9 +55,7 @@ fun LegendComponent(
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		// 1. Заголовок
 		Box(
-			modifier = Modifier.fillMaxWidth()
-				//.background(MaterialTheme.colorScheme.surfaceContainer)
-			,
+			modifier = Modifier.fillMaxWidth(),
 			contentAlignment = Alignment.Center,
 		) {
 			Text(
@@ -77,9 +75,7 @@ fun LegendComponent(
 			)
 		}
 		Column(
-			modifier = modifier.fillMaxWidth()
-				//.background(MaterialTheme.colorScheme.surfaceContainer)
-			,
+			modifier = modifier.fillMaxWidth().padding(bottom = 4.dp),
 			verticalArrangement = Arrangement.SpaceBetween // Одна общая пружина на всё!
 		) {
 			// 2. Первый ряд легенды
