@@ -2,6 +2,7 @@ package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.Gender
 import alexrnov.signcompat.presentation.toColor
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -87,12 +88,6 @@ fun GenderComponent(
 					isTablet = isTablet
 				)
 
-				VerticalDivider(
-					modifier = Modifier.fillMaxHeight(),
-					thickness = 1.dp,
-					color = Color.LightGray
-				)
-
 				GenderSelector(
 					title = "пол др. знаков",
 					selectedGender = targetGender,
@@ -163,20 +158,19 @@ fun GenderSelector(
 		Row(
 			modifier = Modifier
 				.wrapContentWidth()
-				.height(buttonHeight)
-				.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape),
+				.height(buttonHeight),
 			horizontalArrangement = Arrangement.Center,
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			genders.forEachIndexed { index, genderButton ->
+			genders.forEach { genderButton ->
 				val isSelected = selectedGender == genderButton.type
 
 				Surface(
 					modifier = Modifier
-						//.wrapContentWidth()
 						.widthIn(min = minButtonWidth)
 						.fillMaxHeight(),
 					shape = RectangleShape,
+					border = BorderStroke(0.5.dp, dividerColor), // <-- рисуется поверх фона, на стыке даст 1.dp
 					color = if (isSelected) {
 						MaterialTheme.colorScheme.tertiaryContainer
 					} else {
@@ -230,14 +224,6 @@ fun GenderSelector(
 							fontWeight = FontWeight.SemiBold,
 						)
 					}
-				}
-
-				if (index < genders.lastIndex) {
-					VerticalDivider(
-						modifier = Modifier.fillMaxHeight(),
-						thickness = 0.5.dp,
-						color = dividerColor
-					)
 				}
 			}
 		}
