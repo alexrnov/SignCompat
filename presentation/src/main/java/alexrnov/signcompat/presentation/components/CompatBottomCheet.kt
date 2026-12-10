@@ -109,12 +109,15 @@ fun CompatibilityBottomSheet(
 					onClick = onDismiss,
 					modifier = Modifier
 						.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
-						.fillMaxWidth()
+						.fillMaxWidth(),
+					colors = ButtonDefaults.buttonColors(
+						containerColor = MaterialTheme.colorScheme.secondaryContainer,
+						contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+					)
 				) {
 					Text(
 						text = "ok",
-						style = MaterialTheme.typography.titleSmall,
-						color = MaterialTheme.colorScheme.onSurfaceVariant
+						style = MaterialTheme.typography.titleSmall
 					)
 				}
 			}

@@ -92,6 +92,11 @@ fun SignComponent(
 								} else {
 									MaterialTheme.colorScheme.secondaryContainer
 								},
+								contentColor = if (isSelected) {
+									MaterialTheme.colorScheme.onTertiaryContainer
+								} else {
+									MaterialTheme.colorScheme.onSecondaryContainer
+								},
 								onClick = { onSignSelected(sign.type) }
 							) {
 								Row(
@@ -150,11 +155,7 @@ fun SignComponent(
 													trim = LineHeightStyle.Trim.Both
 												)
 											),
-											color = if (isSelected) {
-												MaterialTheme.colorScheme.onTertiaryContainer
-											} else {
-												MaterialTheme.colorScheme.onSecondaryContainer
-											}
+
 										)
 										Text(
 											text = sign.period,
@@ -167,11 +168,7 @@ fun SignComponent(
 													trim = LineHeightStyle.Trim.Both
 												)
 											),
-											color = if (isSelected) {
-												MaterialTheme.colorScheme.onTertiaryContainer
-											} else {
-												MaterialTheme.colorScheme.onSecondaryContainer
-											}
+
 										)
 									}
 								}

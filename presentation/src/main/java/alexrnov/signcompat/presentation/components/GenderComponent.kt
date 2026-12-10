@@ -178,9 +178,14 @@ fun GenderSelector(
 						.fillMaxHeight(),
 					shape = RectangleShape,
 					color = if (isSelected) {
-						MaterialTheme.colorScheme.primaryContainer
+						MaterialTheme.colorScheme.tertiaryContainer
 					} else {
-						MaterialTheme.colorScheme.surfaceContainer
+						MaterialTheme.colorScheme.secondaryContainer
+					},
+					contentColor = if (isSelected) {
+						MaterialTheme.colorScheme.onTertiaryContainer
+					} else {
+						MaterialTheme.colorScheme.onSecondaryContainer
 					},
 					onClick = { onGenderSelected(genderButton.type) }
 				) {
@@ -210,7 +215,7 @@ fun GenderSelector(
 									imageVector = if (genderButton.type == Gender.MALE) Icons.Default.Male else Icons.Default.Female,
 									contentDescription = genderButton.name,
 									modifier = Modifier.size(iconSize),
-									tint = MaterialTheme.colorScheme.onSurfaceVariant
+									tint = Color.Black.copy(alpha = 0.8f)
 								)
 							}
 						}
@@ -223,7 +228,6 @@ fun GenderSelector(
 							softWrap = false,
 							style = buttonTextStyle,
 							fontWeight = FontWeight.SemiBold,
-							color = MaterialTheme.colorScheme.onSurfaceVariant
 						)
 					}
 				}

@@ -54,6 +54,6 @@ enum class GenderColor(val color: Color) {
 fun Gender.toColor(): Color {
 	return when(this) {
 		Gender.MALE -> Color(0xFF4FA7FF)
-		Gender.FEMALE -> Color(0xFFFF8EA5)
+		Gender.FEMALE -> Color(0xFFF4ABC4)
 	}
 }

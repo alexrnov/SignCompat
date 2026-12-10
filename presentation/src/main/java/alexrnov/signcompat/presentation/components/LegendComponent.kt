@@ -56,11 +56,12 @@ fun LegendComponent(
 		// 1. Заголовок
 		Box(
 			modifier = Modifier.fillMaxWidth()
-				.background(Color.LightGray)
+				//.background(MaterialTheme.colorScheme.surfaceContainer)
 			,
 			contentAlignment = Alignment.Center,
 		) {
 			Text(
+				modifier = Modifier.padding(top = 4.dp),
 				text = "Совместимость",
 				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
@@ -77,7 +78,7 @@ fun LegendComponent(
 		}
 		Column(
 			modifier = modifier.fillMaxWidth()
-				.background(Color.Green)
+				//.background(MaterialTheme.colorScheme.surfaceContainer)
 			,
 			verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
 		) {
