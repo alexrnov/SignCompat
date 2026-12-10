@@ -88,9 +88,9 @@ fun SignComponent(
 									.fillMaxHeight(),
 								shape = RectangleShape,
 								color = if (isSelected) {
-									MaterialTheme.colorScheme.primaryContainer
+									MaterialTheme.colorScheme.tertiaryContainer
 								} else {
-									MaterialTheme.colorScheme.surfaceContainer
+									MaterialTheme.colorScheme.secondaryContainer
 								},
 								onClick = { onSignSelected(sign.type) }
 							) {
@@ -150,7 +150,11 @@ fun SignComponent(
 													trim = LineHeightStyle.Trim.Both
 												)
 											),
-											color = MaterialTheme.colorScheme.onSurfaceVariant
+											color = if (isSelected) {
+												MaterialTheme.colorScheme.onTertiaryContainer
+											} else {
+												MaterialTheme.colorScheme.onSecondaryContainer
+											}
 										)
 										Text(
 											text = sign.period,
@@ -163,7 +167,11 @@ fun SignComponent(
 													trim = LineHeightStyle.Trim.Both
 												)
 											),
-											color = MaterialTheme.colorScheme.onSurfaceVariant
+											color = if (isSelected) {
+												MaterialTheme.colorScheme.onTertiaryContainer
+											} else {
+												MaterialTheme.colorScheme.onSecondaryContainer
+											}
 										)
 									}
 								}
