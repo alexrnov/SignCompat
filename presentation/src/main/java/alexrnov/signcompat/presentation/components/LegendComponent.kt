@@ -80,7 +80,7 @@ fun LegendComponent(
 			modifier = modifier.fillMaxWidth()
 				//.background(MaterialTheme.colorScheme.surfaceContainer)
 			,
-			verticalArrangement = Arrangement.SpaceEvenly // Одна общая пружина на всё!
+			verticalArrangement = Arrangement.SpaceBetween // Одна общая пружина на всё!
 		) {
 			// 2. Первый ряд легенды
 			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
