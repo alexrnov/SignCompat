@@ -60,7 +60,7 @@ fun GenderComponent(
 
 	BoxWithConstraints(
 		modifier = modifier.fillMaxWidth(),
-		contentAlignment = Alignment.Center // Центрируем блок внутри выделенного weight(0.25f)
+		contentAlignment = Alignment.Center
 	) {
 		val isTablet = maxWidth >= 600.dp
 		val scaleFactor = if (isTablet) 1.35f else 1.0f
@@ -74,9 +74,7 @@ fun GenderComponent(
 
 		CompositionLocalProvider(LocalDensity provides limitedDensity) {
 			Row(
-				modifier = Modifier
-					.fillMaxWidth()
-					.height(IntrinsicSize.Min),
+				modifier = Modifier.fillMaxWidth(), // <-- УБРАЛИ height(IntrinsicSize.Min)
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				GenderSelector(
@@ -111,20 +109,17 @@ fun GenderSelector(
 	isTablet: Boolean
 ) {
 	val dividerColor = Color.LightGray
-
+	val strokeWidth = 1.dp // Единая толщина для всех линий
 	val minButtonWidth = if (isTablet) 120.dp else 0.dp
 
-	// Масштабируем только саму кнопку и её внутренности
 	val buttonHeight = 48.dp * scaleFactor
 	val horizontalPadding = 10.dp * scaleFactor
 	val iconSize = 22.dp * scaleFactor
 	val ringPadding = 3.dp * scaleFactor
 	val spacerWidth = 6.dp * scaleFactor
 
-	// Стили текста оставляем ровно такими же, как в вашем исходном коде
 	val titleStyle = MaterialTheme.typography.titleSmall
 	val buttonTextStyle = if (scaleFactor > 1f) {
-		// Чуть увеличиваем только подпись внутри кнопки, чтобы она не выглядела мелкой на фоне крупной иконки
 		MaterialTheme.typography.labelLarge.copy(
 			fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.15f
 		)
@@ -135,7 +130,7 @@ fun GenderSelector(
 	Column(
 		modifier = modifier,
 		horizontalAlignment = Alignment.CenterHorizontally,
-		verticalArrangement = Arrangement.Center // Гарантируем, что заголовок и кнопки прижаты друг к другу
+		verticalArrangement = Arrangement.Center
 	) {
 		Text(
 			text = title,
@@ -149,20 +144,22 @@ fun GenderSelector(
 			textAlign = TextAlign.Center,
 			overflow = TextOverflow.Ellipsis,
 			maxLines = 1,
-			modifier = Modifier.fillMaxWidth().padding(bottom = if (isTablet) 4.dp else 1.dp),
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(bottom = if (isTablet) 4.dp else 1.dp),
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
-		//Spacer(modifier = Modifier.height(4.dp))
-
+		// Общая внешняя рамка вокруг обоих кнопок
 		Row(
 			modifier = Modifier
 				.wrapContentWidth()
-				.height(buttonHeight),
+				.height(buttonHeight)
+				.border(width = strokeWidth, color = dividerColor, shape = RectangleShape),
 			horizontalArrangement = Arrangement.Center,
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			genders.forEach { genderButton ->
+			genders.forEachIndexed { index, genderButton ->
 				val isSelected = selectedGender == genderButton.type
 
 				Surface(
@@ -170,7 +167,6 @@ fun GenderSelector(
 						.widthIn(min = minButtonWidth)
 						.fillMaxHeight(),
 					shape = RectangleShape,
-					border = BorderStroke(0.5.dp, dividerColor), // <-- рисуется поверх фона, на стыке даст 1.dp
 					color = if (isSelected) {
 						MaterialTheme.colorScheme.tertiaryContainer
 					} else {
@@ -224,6 +220,15 @@ fun GenderSelector(
 							fontWeight = FontWeight.SemiBold,
 						)
 					}
+				}
+
+				// Одиночный разделитель строго МЕЖДУ кнопками (ровно 1.dp, без удвоения)
+				if (index < genders.lastIndex) {
+					VerticalDivider(
+						modifier = Modifier.fillMaxHeight(),
+						thickness = strokeWidth,
+						color = dividerColor
+					)
 				}
 			}
 		}

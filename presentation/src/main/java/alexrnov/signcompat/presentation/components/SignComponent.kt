@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -42,7 +44,7 @@ fun SignComponent(
 	selectedSign: ZodiacSign,
 	onSignSelected: (ZodiacSign) -> Unit,
 	modifier: Modifier = Modifier,
-	maxFontScale: Float = 1.15f, // Ограничиваем рост шрифта для всего компонента
+	maxFontScale: Float = 1.15f,
 	isTablet: Boolean
 ) {
 	val signs = remember { getZodiacSigns() }
@@ -61,8 +63,8 @@ fun SignComponent(
 		)
 	}
 	val dividerColor = Color.LightGray
+	val strokeWidth = 1.dp // Единая толщина для внешней рамки и внутренних линий
 
-	// Единый провайдер для заголовка и сетки знаков
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
 		Column(modifier = modifier.fillMaxWidth()) {
 			SignTitle(isTablet)
@@ -70,16 +72,16 @@ fun SignComponent(
 			Column(
 				modifier = Modifier
 					.fillMaxWidth()
-					.weight(1f) // Растягиваем сетку на оставшуюся высоту
-					.border(width = 1.dp, color = dividerColor, shape = RectangleShape)
+					.weight(1f)
+					.border(width = strokeWidth, color = dividerColor, shape = RectangleShape)
 			) {
-				rows.forEach { rowItems ->
+				rows.forEachIndexed { rowIndex, rowItems ->
 					Row(
 						modifier = Modifier
 							.fillMaxWidth()
 							.weight(1f)
 					) {
-						rowItems.forEach { sign ->
+						rowItems.forEachIndexed { colIndex, sign ->
 							val isSelected = selectedSign == sign.type
 
 							Surface(
@@ -102,7 +104,7 @@ fun SignComponent(
 								Row(
 									modifier = Modifier
 										.fillMaxSize()
-										.border(width = 0.5.dp, color = dividerColor, shape = RectangleShape)
+										// <-- УБРАЛИ .border(width = 0.5.dp, ...) отсюда!
 										.padding(start = 5.dp),
 									verticalAlignment = Alignment.CenterVertically
 								) {
@@ -113,7 +115,6 @@ fun SignComponent(
 											.background(color = Color(0xFF8E24AA), shape = CircleShape),
 										contentAlignment = Alignment.Center
 									) {
-										// currentDensity сохранен в переменной выше, поэтому fontScale иконки не режется
 										val adaptiveIconSize = with(currentDensity) {
 											(constraints.maxHeight * 0.65f).toSp()
 										}
@@ -154,8 +155,7 @@ fun SignComponent(
 													alignment = LineHeightStyle.Alignment.Center,
 													trim = LineHeightStyle.Trim.Both
 												)
-											),
-
+											)
 										)
 										Text(
 											text = sign.period,
@@ -167,13 +167,30 @@ fun SignComponent(
 													alignment = LineHeightStyle.Alignment.Center,
 													trim = LineHeightStyle.Trim.Both
 												)
-											),
-
+											)
 										)
 									}
 								}
 							}
+
+							// Вертикальный разделитель только МЕЖДУ столбцами
+							if (colIndex < rowItems.lastIndex) {
+								VerticalDivider(
+									modifier = Modifier.fillMaxHeight(),
+									thickness = strokeWidth,
+									color = dividerColor
+								)
+							}
 						}
+					}
+
+					// Горизонтальный разделитель только МЕЖДУ рядами
+					if (rowIndex < rows.lastIndex) {
+						HorizontalDivider(
+							modifier = Modifier.fillMaxWidth(),
+							thickness = strokeWidth,
+							color = dividerColor
+						)
 					}
 				}
 			}
