@@ -2,14 +2,11 @@ package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.Gender
 import alexrnov.signcompat.presentation.toColor
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -54,15 +51,17 @@ fun GenderComponent(
 	onUserGenderSelected: (Gender) -> Unit,
 	onTargetGenderSelected: (Gender) -> Unit,
 	modifier: Modifier = Modifier,
-	maxFontScale: Float = 1.15f
+	maxFontScale: Float = 1.15f,
+	isLandscape: Boolean,
+	isTablet: Boolean
 ) {
 	val currentDensity = LocalDensity.current
 
-	BoxWithConstraints(
+	Box(
 		modifier = modifier.fillMaxWidth(),
-		contentAlignment = Alignment.Center
+		contentAlignment = Alignment.Center,
+		propagateMinConstraints = true
 	) {
-		val isTablet = maxWidth >= 600.dp
 		val scaleFactor = if (isTablet) 1.35f else 1.0f
 
 		val limitedDensity = remember(currentDensity, maxFontScale) {
@@ -83,6 +82,7 @@ fun GenderComponent(
 					onGenderSelected = onUserGenderSelected,
 					scaleFactor = scaleFactor,
 					modifier = Modifier.weight(0.5f),
+					isLandscape = isLandscape,
 					isTablet = isTablet
 				)
 
@@ -92,6 +92,7 @@ fun GenderComponent(
 					onGenderSelected = onTargetGenderSelected,
 					scaleFactor = scaleFactor,
 					modifier = Modifier.weight(0.5f),
+					isLandscape = isLandscape,
 					isTablet = isTablet
 				)
 			}
@@ -106,6 +107,7 @@ fun GenderSelector(
 	onGenderSelected: (Gender) -> Unit,
 	scaleFactor: Float = 1.0f,
 	modifier: Modifier = Modifier,
+	isLandscape: Boolean,
 	isTablet: Boolean
 ) {
 	val dividerColor = Color.LightGray
@@ -146,7 +148,7 @@ fun GenderSelector(
 			maxLines = 1,
 			modifier = Modifier
 				.fillMaxWidth()
-				.padding(bottom = if (isTablet) 4.dp else 1.dp),
+				.padding(top = if (!isLandscape && isTablet) 4.dp else 0.dp, bottom = if (isTablet) 4.dp else 1.dp),
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 

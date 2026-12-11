@@ -117,7 +117,7 @@ fun CompatibilityBottomSheet(
 					)
 				) {
 					Text(
-						text = "ok",
+						text = "Ok",
 						style = MaterialTheme.typography.titleSmall
 					)
 				}

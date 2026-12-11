@@ -42,7 +42,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun LegendComponent(
 	modifier: Modifier = Modifier,
-	maxFontScale: Float = 1.15f // Ограничиваем рост шрифта до 115%
+	maxFontScale: Float = 1.15f, // Ограничиваем рост шрифта до 115%
+	isTablet: Boolean = false
 ) {
 	val currentDensity = LocalDensity.current
 	val limitedDensity = remember(currentDensity, maxFontScale) {
@@ -75,7 +76,7 @@ fun LegendComponent(
 			)
 		}
 		Column(
-			modifier = modifier.fillMaxWidth().padding(bottom = 4.dp),
+			modifier = modifier.fillMaxWidth().padding(bottom = if (isTablet) 12.dp else 6.dp),
 			verticalArrangement = Arrangement.SpaceBetween // Одна общая пружина на всё!
 		) {
 			// 2. Первый ряд легенды
