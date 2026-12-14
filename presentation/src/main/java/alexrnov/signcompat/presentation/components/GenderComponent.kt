@@ -170,14 +170,14 @@ fun GenderSelector(
 						.fillMaxHeight(),
 					shape = RectangleShape,
 					color = if (isSelected) {
-						MaterialTheme.colorScheme.tertiaryContainer
+						MaterialTheme.colorScheme.primary // Яркий акцентный цвет
 					} else {
-						MaterialTheme.colorScheme.secondaryContainer
+						MaterialTheme.colorScheme.surfaceContainerHigh // Спокойный нейтральный фон
 					},
 					contentColor = if (isSelected) {
-						MaterialTheme.colorScheme.onTertiaryContainer
+						MaterialTheme.colorScheme.onPrimary // Контрастный текст (обычно белый или темно-синий/черный)
 					} else {
-						MaterialTheme.colorScheme.onSecondaryContainer
+						MaterialTheme.colorScheme.onSurfaceVariant // Чуть приглушенный текст для неактивных
 					},
 					onClick = { onGenderSelected(genderButton.type) }
 				) {

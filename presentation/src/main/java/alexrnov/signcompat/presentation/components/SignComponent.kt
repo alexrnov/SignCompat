@@ -32,7 +32,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -90,15 +89,25 @@ fun SignComponent(
 									.fillMaxHeight(),
 								shape = RectangleShape,
 								color = if (isSelected) {
-									MaterialTheme.colorScheme.tertiaryContainer
+									MaterialTheme.colorScheme.primary // Яркий акцентный цвет
 								} else {
-									MaterialTheme.colorScheme.secondaryContainer
+									MaterialTheme.colorScheme.surfaceContainerHigh // Спокойный нейтральный фон
 								},
 								contentColor = if (isSelected) {
-									MaterialTheme.colorScheme.onTertiaryContainer
+									MaterialTheme.colorScheme.onPrimary // Контрастный текст (обычно белый или темно-синий/черный)
 								} else {
-									MaterialTheme.colorScheme.onSecondaryContainer
+									MaterialTheme.colorScheme.onSurfaceVariant // Чуть приглушенный текст для неактивных
 								},
+//								color = if (isSelected) {
+//									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
+//								} else {
+//									MaterialTheme.colorScheme.surfaceContainerHigh // Нейтральный фон
+//								},
+//								contentColor = if (isSelected) {
+//									MaterialTheme.colorScheme.onSecondary
+//								} else {
+//									MaterialTheme.colorScheme.onSurfaceVariant
+//								}
 								onClick = { onSignSelected(sign.type) }
 							) {
 								Row(

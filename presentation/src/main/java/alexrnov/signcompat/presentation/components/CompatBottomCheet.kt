@@ -133,6 +133,6 @@ fun horizontalPadding(isTablet: Boolean): Dp {
 fun verticalPadding(isLandscape: Boolean, isTablet: Boolean): Dp {
 	return when {
 		isLandscape -> if (isTablet) 28.dp else 8.dp
-		else -> if (isTablet) 28.dp else 0.dp
+		else -> if (isTablet) 28.dp else 8.dp
 	}
 }
