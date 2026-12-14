@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Female
 import androidx.compose.material.icons.filled.Male
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -173,10 +174,10 @@ fun GenderSelector(
 					color = if (isSelected) {
 						MaterialTheme.colorScheme.primaryBrighter
 					} else {
-						MaterialTheme.colorScheme.surfaceContainerLow
+						MaterialTheme.colorScheme.surfaceVariant // Заменили surfaceContainerLow, чтобы не сливалось с фоном
 					},
 					contentColor = if (isSelected) {
-						MaterialTheme.colorScheme.onPrimaryContainer
+						MaterialTheme.colorScheme.onPrimary // Заменили onPrimaryContainer на контрастный onPrimary
 					} else {
 						MaterialTheme.colorScheme.onSurfaceVariant
 					},
@@ -217,6 +218,7 @@ fun GenderSelector(
 
 						Text(
 							text = genderButton.name,
+							color = LocalContentColor.current, // Гарантирует применение contentColor от Surface
 							maxLines = 1,
 							softWrap = false,
 							style = buttonTextStyle,

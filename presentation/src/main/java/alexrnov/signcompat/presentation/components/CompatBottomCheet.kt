@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.presentation.SelectedPairDetails
+import alexrnov.signcompat.presentation.primaryBrighter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -112,7 +113,7 @@ fun CompatibilityBottomSheet(
 						.then(if (isLandscape) Modifier.widthIn(max = 400.dp) else Modifier)
 						.fillMaxWidth(),
 					colors = ButtonDefaults.buttonColors(
-						containerColor = MaterialTheme.colorScheme.primary,
+						containerColor = MaterialTheme.colorScheme.primaryBrighter,
 						contentColor = MaterialTheme.colorScheme.onPrimary
 					)
 				) {
