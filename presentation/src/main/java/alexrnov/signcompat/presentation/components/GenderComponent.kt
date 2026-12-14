@@ -174,10 +174,10 @@ fun GenderSelector(
 					color = if (isSelected) {
 						MaterialTheme.colorScheme.primaryBrighter
 					} else {
-						MaterialTheme.colorScheme.surfaceVariant // Заменили surfaceContainerLow, чтобы не сливалось с фоном
+						MaterialTheme.colorScheme.surfaceVariant
 					},
 					contentColor = if (isSelected) {
-						MaterialTheme.colorScheme.onPrimary // Заменили onPrimaryContainer на контрастный onPrimary
+						MaterialTheme.colorScheme.onPrimary
 					} else {
 						MaterialTheme.colorScheme.onSurfaceVariant
 					},
