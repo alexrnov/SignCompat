@@ -4,7 +4,11 @@ import alexrnov.signcompat.domain.usecase.CompatLevel
 import alexrnov.signcompat.domain.usecase.ZodiacSign
 import alexrnov.signcompat.domain.usecase.Gender
 import alexrnov.signcompat.presentation.components.Sign
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 
 fun getZodiacSigns() = listOf(
 	Sign(ZodiacSign.ARIES, "Овен", "♈\uFE0E", "21.03-19.04"),
@@ -60,3 +64,17 @@ fun Gender.toColor(): Color {
 
 val signBackgroundColorTop = Color(0xFF9C27B0)
 val signBackgroundColorBottom = Color(0xFF673AB7)
+
+val ColorScheme.primaryBrighter: Color
+	@Composable
+	get() = if (isSystemInDarkTheme()) {
+		// В темной теме primary и так достаточно светлый, оставляем как есть
+		primary
+	} else {
+		// В светлой теме немного осветляем primary
+		lerp(
+			start = primary,
+			stop = primaryContainer,
+			fraction = 0.25f
+		)
+	}

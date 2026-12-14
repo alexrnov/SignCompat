@@ -220,6 +220,13 @@ val surfaceContainerHighDarkHighContrast = Color(0xFF3C3B3B)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF484646)
 */
 
+
+
+
+
+
+
+
 val primaryLight = Color(0xFF7B580C)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFFFDEA8)

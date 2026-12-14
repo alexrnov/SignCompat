@@ -2,6 +2,7 @@ package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.ZodiacSign
 import alexrnov.signcompat.presentation.getZodiacSigns
+import alexrnov.signcompat.presentation.primaryBrighter
 import alexrnov.signcompat.presentation.signBackgroundColorBottom
 import alexrnov.signcompat.presentation.signBackgroundColorTop
 import androidx.compose.foundation.background
@@ -104,7 +105,7 @@ fun SignComponent(
 								},
 */
 
-
+/*
 								color = if (isSelected) {
 									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
 								} else {
@@ -115,7 +116,18 @@ fun SignComponent(
 								} else {
 									MaterialTheme.colorScheme.onSurfaceVariant
 								},
+*/
 
+								color = if (isSelected) {
+									MaterialTheme.colorScheme.primaryBrighter
+								} else {
+									MaterialTheme.colorScheme.surfaceVariant
+								},
+								contentColor = if (isSelected) {
+									MaterialTheme.colorScheme.onPrimary
+								} else {
+									MaterialTheme.colorScheme.onSurfaceVariant
+								},
 
 								onClick = { onSignSelected(sign.type) }
 							) {

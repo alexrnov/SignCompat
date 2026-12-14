@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.Gender
+import alexrnov.signcompat.presentation.primaryBrighter
 import alexrnov.signcompat.presentation.toColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -170,12 +171,12 @@ fun GenderSelector(
 						.fillMaxHeight(),
 					shape = RectangleShape,
 					color = if (isSelected) {
-						MaterialTheme.colorScheme.primaryContainer // Чистый мятно-зеленый (0xFFBEF0B2)
+						MaterialTheme.colorScheme.primaryBrighter
 					} else {
-						MaterialTheme.colorScheme.surfaceContainerLow // Чистый светлый фон (0xFFF2F5EB)
+						MaterialTheme.colorScheme.surfaceContainerLow
 					},
 					contentColor = if (isSelected) {
-						MaterialTheme.colorScheme.onPrimaryContainer // Темно-зеленый текст (0xFF265022)
+						MaterialTheme.colorScheme.onPrimaryContainer
 					} else {
 						MaterialTheme.colorScheme.onSurfaceVariant
 					},
