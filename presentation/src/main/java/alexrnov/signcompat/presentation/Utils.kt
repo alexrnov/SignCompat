@@ -62,8 +62,8 @@ fun Gender.toColor(): Color {
 	}
 }
 
-val signBackgroundColorTop = Color(0xFF9C27B0)
-val signBackgroundColorBottom = Color(0xFF673AB7)
+val signBackgroundColorTop = Color(0xFF742CD8)
+val signBackgroundColorBottom = Color(0xFF971CBF)
 
 val ColorScheme.primaryBrighter: Color
 	@Composable
