@@ -2,7 +2,8 @@ package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.ZodiacSign
 import alexrnov.signcompat.presentation.getZodiacSigns
-import alexrnov.signcompat.presentation.signBackgroundColor
+import alexrnov.signcompat.presentation.signBackgroundColorBottom
+import alexrnov.signcompat.presentation.signBackgroundColorTop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -27,6 +28,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
@@ -89,6 +91,7 @@ fun SignComponent(
 									.weight(1f)
 									.fillMaxHeight(),
 								shape = RectangleShape,
+								/*
 								color = if (isSelected) {
 									MaterialTheme.colorScheme.primary // Яркий акцентный цвет
 								} else {
@@ -99,16 +102,18 @@ fun SignComponent(
 								} else {
 									MaterialTheme.colorScheme.onSurfaceVariant // Чуть приглушенный текст для неактивных
 								},
-//								color = if (isSelected) {
-//									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
-//								} else {
-//									MaterialTheme.colorScheme.surfaceContainerHigh // Нейтральный фон
-//								},
-//								contentColor = if (isSelected) {
-//									MaterialTheme.colorScheme.onSecondary
-//								} else {
-//									MaterialTheme.colorScheme.onSurfaceVariant
-//								}
+
+								 */
+								color = if (isSelected) {
+									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
+								} else {
+									MaterialTheme.colorScheme.surfaceContainerHigh // Нейтральный фон
+								},
+								contentColor = if (isSelected) {
+									MaterialTheme.colorScheme.onSecondary
+								} else {
+									MaterialTheme.colorScheme.onSurfaceVariant
+								},
 								onClick = { onSignSelected(sign.type) }
 							) {
 								Row(
@@ -122,7 +127,15 @@ fun SignComponent(
 										modifier = Modifier
 											.fillMaxHeight(0.6f)
 											.aspectRatio(1f, matchHeightConstraintsFirst = true)
-											.background(color = signBackgroundColor, shape = CircleShape),
+											.background(
+												brush = Brush.verticalGradient(
+													colors = listOf(
+														signBackgroundColorTop,
+														signBackgroundColorBottom
+													)
+												),
+												shape = CircleShape
+											),
 										contentAlignment = Alignment.Center
 									) {
 										val adaptiveIconSize = with(currentDensity) {
