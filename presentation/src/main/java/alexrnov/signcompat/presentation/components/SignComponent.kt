@@ -2,6 +2,7 @@ package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.ZodiacSign
 import alexrnov.signcompat.presentation.getZodiacSigns
+import alexrnov.signcompat.presentation.signBackgroundColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -121,7 +122,7 @@ fun SignComponent(
 										modifier = Modifier
 											.fillMaxHeight(0.6f)
 											.aspectRatio(1f, matchHeightConstraintsFirst = true)
-											.background(color = Color(0xFF8E24AA), shape = CircleShape),
+											.background(color = signBackgroundColor, shape = CircleShape),
 										contentAlignment = Alignment.Center
 									) {
 										val adaptiveIconSize = with(currentDensity) {

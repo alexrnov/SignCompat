@@ -57,3 +57,5 @@ fun Gender.toColor(): Color {
 		Gender.FEMALE -> Color(0xFFF4ABC4)
 	}
 }
+
+val signBackgroundColor = Color(0xFF4D4D4D)
