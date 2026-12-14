@@ -93,17 +93,18 @@ fun SignComponent(
 								shape = RectangleShape,
 								/*
 								color = if (isSelected) {
-									MaterialTheme.colorScheme.primary // Яркий акцентный цвет
+									MaterialTheme.colorScheme.primaryContainer // Чистый мятно-зеленый (0xFFBEF0B2)
 								} else {
-									MaterialTheme.colorScheme.surfaceContainerHigh // Спокойный нейтральный фон
+									MaterialTheme.colorScheme.surfaceContainerLow // Чистый светлый фон (0xFFF2F5EB)
 								},
 								contentColor = if (isSelected) {
-									MaterialTheme.colorScheme.onPrimary // Контрастный текст (обычно белый или темно-синий/черный)
+									MaterialTheme.colorScheme.onPrimaryContainer // Темно-зеленый текст (0xFF265022)
 								} else {
-									MaterialTheme.colorScheme.onSurfaceVariant // Чуть приглушенный текст для неактивных
+									MaterialTheme.colorScheme.onSurfaceVariant
 								},
+*/
 
-								 */
+
 								color = if (isSelected) {
 									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
 								} else {
@@ -114,6 +115,8 @@ fun SignComponent(
 								} else {
 									MaterialTheme.colorScheme.onSurfaceVariant
 								},
+
+
 								onClick = { onSignSelected(sign.type) }
 							) {
 								Row(
