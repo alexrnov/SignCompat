@@ -27,12 +27,12 @@ fun getZodiacSigns() = listOf(
 
 fun CompatLevel.toColor(): Color {
 	return when (this) {
-		CompatLevel.IDEAL -> Color(0xFF4B9B09)
-		CompatLevel.HIGH -> Color(0xFF67CD3C)
-		CompatLevel.NORMAL -> Color(0xFFDAE32C)
-		CompatLevel.ACCEPTABLE -> Color(0xFFFFEB3B)
+		CompatLevel.IDEAL -> Color(0xFF007512)
+		CompatLevel.HIGH -> Color(0xFF3CB801)
+		CompatLevel.NORMAL -> Color(0xFFC8E538)
+		CompatLevel.ACCEPTABLE -> Color(0xFFFFE417)
 		CompatLevel.LOW -> Color(0xFFFF8800)
-		CompatLevel.VERY_LOW -> Color(0xFFFF0000)
+		CompatLevel.VERY_LOW -> Color(0xFFE60000)
 	}
 }
 

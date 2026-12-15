@@ -65,7 +65,7 @@ fun SignComponent(
 			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
 		)
 	}
-	val dividerColor = Color.LightGray
+	val dividerColor = MaterialTheme.colorScheme.inversePrimary
 	val strokeWidth = 1.dp // Единая толщина для внешней рамки и внутренних линий
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {
@@ -92,32 +92,6 @@ fun SignComponent(
 									.weight(1f)
 									.fillMaxHeight(),
 								shape = RectangleShape,
-								/*
-								color = if (isSelected) {
-									MaterialTheme.colorScheme.primaryContainer // Чистый мятно-зеленый (0xFFBEF0B2)
-								} else {
-									MaterialTheme.colorScheme.surfaceContainerLow // Чистый светлый фон (0xFFF2F5EB)
-								},
-								contentColor = if (isSelected) {
-									MaterialTheme.colorScheme.onPrimaryContainer // Темно-зеленый текст (0xFF265022)
-								} else {
-									MaterialTheme.colorScheme.onSurfaceVariant
-								},
-*/
-
-/*
-								color = if (isSelected) {
-									MaterialTheme.colorScheme.secondary // Насыщенный, но спокойный акцент
-								} else {
-									MaterialTheme.colorScheme.surfaceContainerHigh // Нейтральный фон
-								},
-								contentColor = if (isSelected) {
-									MaterialTheme.colorScheme.onSecondary
-								} else {
-									MaterialTheme.colorScheme.onSurfaceVariant
-								},
-*/
-
 								color = if (isSelected) {
 									MaterialTheme.colorScheme.primaryBrighter
 								} else {

@@ -112,7 +112,7 @@ fun GenderSelector(
 	isLandscape: Boolean,
 	isTablet: Boolean
 ) {
-	val dividerColor = Color.LightGray
+	val dividerColor = MaterialTheme.colorScheme.inversePrimary
 	val strokeWidth = 1.dp // Единая толщина для всех линий
 	val minButtonWidth = if (isTablet) 120.dp else 0.dp
 
