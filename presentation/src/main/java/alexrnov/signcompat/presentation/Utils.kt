@@ -57,13 +57,13 @@ enum class GenderColor(val color: Color) {
 
 fun Gender.toColor(): Color {
 	return when(this) {
-		Gender.MALE -> Color(0xFF4FA7FF)
-		Gender.FEMALE -> Color(0xFFF4ABC4)
+		Gender.MALE -> Color(0xFF81BBFF)
+		Gender.FEMALE -> Color(0xFFFF88B3)
 	}
 }
 
-val signBackgroundColorTop = Color(0xFF742CD8)
-val signBackgroundColorBottom = Color(0xFF971CBF)
+val signBackgroundColorTop = Color(0xFFBA86FF)
+val signBackgroundColorBottom = Color(0xFF9541FF)
 
 val ColorScheme.primaryBrighter: Color
 	@Composable
