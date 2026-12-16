@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.ZodiacSign
+import alexrnov.signcompat.presentation.border
 import alexrnov.signcompat.presentation.getZodiacSigns
 import alexrnov.signcompat.presentation.primaryBrighter
 import alexrnov.signcompat.presentation.signBackgroundColorBottom
@@ -65,7 +66,8 @@ fun SignComponent(
 			fontScale = currentDensity.fontScale.coerceAtMost(maxFontScale)
 		)
 	}
-	val dividerColor = MaterialTheme.colorScheme.inversePrimary
+	val dividerColor = MaterialTheme.colorScheme.border
+	//val dividerColor = MaterialTheme.colorScheme.outline
 	val strokeWidth = 1.dp // Единая толщина для внешней рамки и внутренних линий
 
 	CompositionLocalProvider(LocalDensity provides limitedDensity) {

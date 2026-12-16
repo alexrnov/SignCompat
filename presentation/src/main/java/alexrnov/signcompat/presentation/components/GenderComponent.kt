@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.Gender
+import alexrnov.signcompat.presentation.border
 import alexrnov.signcompat.presentation.primaryBrighter
 import alexrnov.signcompat.presentation.toColor
 import androidx.compose.foundation.background
@@ -79,7 +80,7 @@ fun GenderComponent(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				GenderSelector(
-					title = "мой пол",
+					title = "Мой пол",
 					selectedGender = userGender,
 					onGenderSelected = onUserGenderSelected,
 					scaleFactor = scaleFactor,
@@ -89,7 +90,7 @@ fun GenderComponent(
 				)
 
 				GenderSelector(
-					title = "пол др. знаков",
+					title = "Пол др. знаков",
 					selectedGender = targetGender,
 					onGenderSelected = onTargetGenderSelected,
 					scaleFactor = scaleFactor,
@@ -112,7 +113,8 @@ fun GenderSelector(
 	isLandscape: Boolean,
 	isTablet: Boolean
 ) {
-	val dividerColor = MaterialTheme.colorScheme.inversePrimary
+	val dividerColor = MaterialTheme.colorScheme.border
+	//val dividerColor = MaterialTheme.colorScheme.outline
 	val strokeWidth = 1.dp // Единая толщина для всех линий
 	val minButtonWidth = if (isTablet) 120.dp else 0.dp
 

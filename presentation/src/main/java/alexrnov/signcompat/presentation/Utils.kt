@@ -78,3 +78,7 @@ val ColorScheme.primaryBrighter: Color
 			fraction = 0.25f
 		)
 	}
+
+val ColorScheme.border: Color
+	@Composable
+	get() = if (isSystemInDarkTheme()) outline else inversePrimary
