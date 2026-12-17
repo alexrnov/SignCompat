@@ -46,19 +46,19 @@ fun CompatLevel.toTitle(): String {
 		CompatLevel.VERY_LOW -> "Очень низкая совместимость"
 	}
 }
-
 /*
-enum class GenderColor(val color: Color) {
-	MALE(Color(0xFF218AF3)),
-	FEMALE(Color(0xFFFF6293))
-}
-
- */
-
 fun Gender.toColor(): Color {
 	return when(this) {
 		Gender.MALE -> Color(0xFF72C1FF)
 		Gender.FEMALE -> Color(0xFFFF88B3)
+	}
+}
+*/
+
+fun Gender.toColor(): Color {
+	return when(this) {
+		Gender.MALE -> Color(0xFF86C7FF)
+		Gender.FEMALE -> Color(0xFFFFB0D0)
 	}
 }
 
