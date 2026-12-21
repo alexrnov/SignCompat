@@ -51,7 +51,8 @@ fun SignComponent(
 	maxFontScale: Float = 1.15f,
 	isTablet: Boolean
 ) {
-	val signs = remember { getZodiacSigns() }
+	val signs = getZodiacSigns()
+	//val signs = remember { getZodiacSigns() }
 	val rows = remember(signs) { signs.chunked(3) }
 
 	val whiteEmojiStyle = TextStyle(

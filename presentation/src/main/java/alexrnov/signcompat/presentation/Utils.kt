@@ -9,20 +9,22 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.stringResource
 
+@Composable
 fun getZodiacSigns() = listOf(
-	Sign(ZodiacSign.ARIES, "Овен", "♈\uFE0E", "21.03-19.04"),
-	Sign(ZodiacSign.TAURUS, "Телец", "♉\uFE0E", "20.04-20.05"),
-	Sign(ZodiacSign.GEMINI, "Близнецы", "♊\uFE0E", "21.05-20.06"),
-	Sign(ZodiacSign.CANCER, "Рак", "♋\uFE0E", "21.06-22.07"),
-	Sign(ZodiacSign.LEO, "Лев", "♌\uFE0E", "23.07-22.08"),
-	Sign(ZodiacSign.VIRGO, "Дева", "♍\uFE0E", "23.08-22.09"),
-	Sign(ZodiacSign.LIBRA, "Весы", "♎\uFE0E", "23.09-22.10"),
-	Sign(ZodiacSign.SCORPIO, "Скорпион", "♏\uFE0E", "23.10-21.11"),
-	Sign(ZodiacSign.SAGITTARIUS, "Стрелец", "♐\uFE0E", "22.11-21.12"),
-	Sign(ZodiacSign.CAPRICORN, "Козерог", "♑\uFE0E", "22.12-19.01"),
-	Sign(ZodiacSign.AQUARIUS, "Водолей", "♒\uFE0E", "20.01-18.02"),
-	Sign(ZodiacSign.PISCES, "Рыбы", "♓\uFE0E", "19.02-20.03")
+	Sign(ZodiacSign.ARIES,	stringResource(R.string.aries), "♈\uFE0E", "21.03-19.04"),
+	Sign(ZodiacSign.TAURUS, stringResource(R.string.taurus), "♉\uFE0E", "20.04-20.05"),
+	Sign(ZodiacSign.GEMINI, stringResource(R.string.gemini), "♊\uFE0E", "21.05-20.06"),
+	Sign(ZodiacSign.CANCER, stringResource(R.string.cancer), "♋\uFE0E", "21.06-22.07"),
+	Sign(ZodiacSign.LEO, stringResource(R.string.leo), "♌\uFE0E", "23.07-22.08"),
+	Sign(ZodiacSign.VIRGO, stringResource(R.string.virgo), "♍\uFE0E", "23.08-22.09"),
+	Sign(ZodiacSign.LIBRA, stringResource(R.string.libra), "♎\uFE0E", "23.09-22.10"),
+	Sign(ZodiacSign.SCORPIO, stringResource(R.string.scorpio), "♏\uFE0E", "23.10-21.11"),
+	Sign(ZodiacSign.SAGITTARIUS, stringResource(R.string.sagittarius), "♐\uFE0E", "22.11-21.12"),
+	Sign(ZodiacSign.CAPRICORN, stringResource(R.string.capricorn), "♑\uFE0E", "22.12-19.01"),
+	Sign(ZodiacSign.AQUARIUS, stringResource(R.string.aquarius), "♒\uFE0E", "20.01-18.02"),
+	Sign(ZodiacSign.PISCES, stringResource(R.string.pisces), "♓\uFE0E", "19.02-20.03")
 )
 
 fun CompatLevel.toColor(): Color {
@@ -36,16 +38,6 @@ fun CompatLevel.toColor(): Color {
 	}
 }
 
-fun CompatLevel.toTitle(): String {
-	return when (this) {
-		CompatLevel.IDEAL -> "Идеальная совместимость"
-		CompatLevel.HIGH -> "Высокая совместимость"
-		CompatLevel.NORMAL -> "Нормальная совместимость"
-		CompatLevel.ACCEPTABLE -> "Приемлемая совместимость"
-		CompatLevel.LOW -> "Низкая совместимость"
-		CompatLevel.VERY_LOW -> "Очень низкая совместимость"
-	}
-}
 /*
 fun Gender.toColor(): Color {
 	return when(this) {
