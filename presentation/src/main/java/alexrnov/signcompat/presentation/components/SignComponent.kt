@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.ZodiacSign
+import alexrnov.signcompat.presentation.R
 import alexrnov.signcompat.presentation.border
 import alexrnov.signcompat.presentation.getZodiacSigns
 import alexrnov.signcompat.presentation.primaryBrighter
@@ -34,6 +35,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
@@ -223,7 +225,7 @@ fun SignTitle(isTablet: Boolean) {
 		contentAlignment = Alignment.Center
 	) {
 		Text(
-			text = "Мой зодиакальный знак",
+			text = stringResource(R.string.my_sign),
 			style = MaterialTheme.typography.titleSmall.copy(
 				platformStyle = PlatformTextStyle(includeFontPadding = false),
 				lineHeightStyle = LineHeightStyle(

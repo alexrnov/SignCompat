@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.CompatLevel
+import alexrnov.signcompat.presentation.R
 import alexrnov.signcompat.presentation.toColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -61,7 +63,7 @@ fun LegendComponent(
 		) {
 			Text(
 				modifier = Modifier.padding(top = 4.dp),
-				text = "Совместимость",
+				text = stringResource(R.string.compat),
 				style = MaterialTheme.typography.titleSmall.copy(
 					platformStyle = PlatformTextStyle(includeFontPadding = false),
 					lineHeightStyle = LineHeightStyle(

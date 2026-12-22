@@ -1,6 +1,7 @@
 package alexrnov.signcompat.presentation.components
 
 import alexrnov.signcompat.domain.usecase.Gender
+import alexrnov.signcompat.presentation.R
 import alexrnov.signcompat.presentation.border
 import alexrnov.signcompat.presentation.primaryBrighter
 import alexrnov.signcompat.presentation.toColor
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -80,7 +82,7 @@ fun GenderComponent(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				GenderSelector(
-					title = "Мой пол",
+					title = stringResource(R.string.my_gender),
 					selectedGender = userGender,
 					onGenderSelected = onUserGenderSelected,
 					scaleFactor = scaleFactor,
@@ -90,7 +92,7 @@ fun GenderComponent(
 				)
 
 				GenderSelector(
-					title = "Пол др. знаков",
+					title = stringResource(R.string.other_genders),
 					selectedGender = targetGender,
 					onGenderSelected = onTargetGenderSelected,
 					scaleFactor = scaleFactor,
