@@ -85,12 +85,12 @@ fun LegendComponent(
 			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
 				LegendItem(
 					color = CompatLevel.IDEAL.toColor(),
-					text = "идеальная",
+					text = stringResource(R.string.level_ideal),
 					modifier = Modifier.weight(0.5f)
 				)
 				LegendItem(
 					color = CompatLevel.ACCEPTABLE.toColor(),
-					text = "приемлемая",
+					text = stringResource(R.string.level_acceptable),
 					modifier = Modifier.weight(0.5f)
 				)
 			}
@@ -99,12 +99,12 @@ fun LegendComponent(
 			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
 				LegendItem(
 					color = CompatLevel.HIGH.toColor(),
-					text = "высокая",
+					text = stringResource(R.string.level_high),
 					modifier = Modifier.weight(0.5f)
 				)
 				LegendItem(
 					color = CompatLevel.LOW.toColor(),
-					text = "низкая",
+					text = stringResource(R.string.level_low),
 					modifier = Modifier.weight(0.5f)
 				)
 			}
@@ -113,12 +113,12 @@ fun LegendComponent(
 			Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
 				LegendItem(
 					color = CompatLevel.NORMAL.toColor(),
-					text = "нормальная",
+					text = stringResource(R.string.level_normal),
 					modifier = Modifier.weight(0.5f)
 				)
 				LegendItem(
 					color = CompatLevel.VERY_LOW.toColor(),
-					text = "очень низкая",
+					text = stringResource(R.string.level_very_low),
 					modifier = Modifier.weight(0.5f)
 				)
 			}

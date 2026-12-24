@@ -2,7 +2,7 @@ package alexrnov.signcompat.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-/*
+
 val primaryLight = Color(0xFF5C5C5D)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFF757575)
@@ -218,7 +218,6 @@ val surfaceContainerLowDarkHighContrast = Color(0xFF201F1F)
 val surfaceContainerDarkHighContrast = Color(0xFF313030)
 val surfaceContainerHighDarkHighContrast = Color(0xFF3C3B3B)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF484646)
-*/
 
 
 
@@ -228,6 +227,7 @@ val surfaceContainerHighestDarkHighContrast = Color(0xFF484646)
 
 
 
+/*
 val primaryLight = Color(0xFF65558F)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFE9DDFF)
@@ -443,3 +443,4 @@ val surfaceContainerLowDarkHighContrast = Color(0xFF211F24)
 val surfaceContainerDarkHighContrast = Color(0xFF322F35)
 val surfaceContainerHighDarkHighContrast = Color(0xFF3D3A41)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF48464C)
+*/

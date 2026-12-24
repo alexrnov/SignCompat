@@ -47,6 +47,7 @@ fun Gender.toColor(): Color {
 }
 */
 
+
 fun Gender.toColor(): Color {
 	return when(this) {
 		Gender.MALE -> Color(0xFF86C7FF)
@@ -54,9 +55,25 @@ fun Gender.toColor(): Color {
 	}
 }
 
-val signBackgroundColorTop = Color(0xFFBA86FF)
-val signBackgroundColorBottom = Color(0xFF9541FF)
+//val signBackgroundColorTop = Color(0xFFBA86FF)
+//val signBackgroundColorBottom = Color(0xFF9541FF)
 
+val signBackgroundColorTop = Color(0xFFDC81FF)
+val signBackgroundColorBottom = Color(0xFF5E00CB)
+
+//val signBackgroundColorTop = Color(0xFFBE9DFF)
+//val signBackgroundColorBottom = Color(0xFFAD6EFF)
+
+//val signBackgroundColorTop = Color(0xFFCD49FF)
+//val signBackgroundColorBottom = Color(0xFF7600FF)
+
+//val signBackgroundColorTop = Color(0xFFDC81FF)
+//val signBackgroundColorBottom = Color(0xFF762ECA)
+
+//val signBackgroundColorTop = Color(0xFFDC81FF)
+//val signBackgroundColorBottom = Color(0xFF6D20C7)
+
+/*
 val ColorScheme.primaryBrighter: Color
 	@Composable
 	get() = if (isSystemInDarkTheme()) {
@@ -69,6 +86,27 @@ val ColorScheme.primaryBrighter: Color
 			stop = primaryContainer,
 			fraction = 0.25f
 		)
+	}
+*/
+
+/*
+val ColorScheme.primaryBrighter: Color
+	@Composable
+	get() = if (isSystemInDarkTheme()) {
+		Color(0xFFCDCDCD)
+	} else {
+		Color(0xFF898989)
+		//primaryContainer
+	}
+*/
+
+val ColorScheme.primaryBrighter: Color
+	@Composable
+	get() = if (isSystemInDarkTheme()) {
+		Color(0xFFCDCDCD)
+	} else {
+		Color(0xFF909090)
+		//primaryContainer
 	}
 
 val ColorScheme.border: Color
