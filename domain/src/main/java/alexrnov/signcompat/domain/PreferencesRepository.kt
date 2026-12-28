@@ -10,4 +10,5 @@ interface PreferencesRepository {
 	suspend fun updateUserSign(sign: ZodiacSign)
 	suspend fun updateUserGender(gender: Gender)
 	suspend fun updateTargetGender(gender: Gender)
+	suspend fun setDisclaimerAccepted(accepted: Boolean)
 }

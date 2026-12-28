@@ -31,5 +31,6 @@ data class SignCompatResult(
 data class UserPreferences(
 	val userSign: ZodiacSign = ZodiacSign.ARIES,
 	val userGender: Gender = Gender.MALE,
-	val targetGender: Gender = Gender.FEMALE
+	val targetGender: Gender = Gender.FEMALE,
+	val isDisclaimerAccepted: Boolean = false
 )

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import androidx.datastore.preferences.core.booleanPreferencesKey
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -34,6 +35,7 @@ class DataStorePreferencesRepository(
 		val USER_SIGN = stringPreferencesKey("user_sign")
 		val USER_GENDER = stringPreferencesKey("user_gender")
 		val TARGET_GENDER = stringPreferencesKey("target_gender")
+		val IS_DISCLAIMER_ACCEPTED = booleanPreferencesKey("is_disclaimer_accepted")
 	}
 
 	override val userPreferences: Flow<UserPreferences> = context.dataStore.data
@@ -59,10 +61,13 @@ class DataStorePreferencesRepository(
 				?.let { runCatching { Gender.valueOf(it) }.getOrNull() }
 				?: Gender.FEMALE
 
+			val isDisclaimerAccepted = prefs[Keys.IS_DISCLAIMER_ACCEPTED] ?: false
+
 			UserPreferences(
 				userSign = userSign,
 				userGender = userGender,
-				targetGender = targetGender
+				targetGender = targetGender,
+				isDisclaimerAccepted = isDisclaimerAccepted
 			)
 		}
 
@@ -86,6 +91,14 @@ class DataStorePreferencesRepository(
 		runCatching {
 			context.dataStore.edit { prefs ->
 				prefs[Keys.TARGET_GENDER] = gender.name
+			}
+		}
+	}
+
+	override suspend fun setDisclaimerAccepted(accepted: Boolean) {
+		runCatching {
+			context.dataStore.edit { prefs ->
+				prefs[Keys.IS_DISCLAIMER_ACCEPTED] = accepted
 			}
 		}
 	}

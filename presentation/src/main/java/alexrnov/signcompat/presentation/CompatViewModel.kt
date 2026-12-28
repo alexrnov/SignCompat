@@ -27,7 +27,8 @@ data class CompatUiState(
 	val userGender: Gender = Gender.MALE,
 	val targetGender: Gender = Gender.FEMALE,
 	val results: List<SignCompatResult> = emptyList(),
-	val selectedPair: SelectedPairDetails? = null // null = BottomSheet закрыт
+	val selectedPair: SelectedPairDetails? = null, // null = BottomSheet закрыт
+	val showDisclaimer: Boolean = false
 )
 
 class CompatViewModel(
@@ -51,7 +52,8 @@ class CompatViewModel(
 			userGender = prefs.userGender,
 			targetGender = prefs.targetGender,
 			results = calculatedList,
-			selectedPair = selectedPair
+			selectedPair = selectedPair,
+			showDisclaimer = !prefs.isDisclaimerAccepted
 		)
 	}.stateIn(
 		scope = viewModelScope,
@@ -97,6 +99,12 @@ class CompatViewModel(
 	// Вызывается при закрытии шторки свайпом или кнопкой
 	fun onDismissBottomSheet() {
 		_selectedPair.value = null
+	}
+
+	fun onDisclaimerAccepted() {
+		viewModelScope.launch {
+			preferencesRepository.setDisclaimerAccepted(true)
+		}
 	}
 }
 
