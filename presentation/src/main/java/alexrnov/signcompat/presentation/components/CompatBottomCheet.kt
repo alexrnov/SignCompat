@@ -1,5 +1,6 @@
 package alexrnov.signcompat.presentation.components
 
+import alexrnov.signcompat.presentation.R
 import alexrnov.signcompat.presentation.SelectedPairDetails
 import alexrnov.signcompat.presentation.primaryBrighter
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
@@ -118,7 +120,7 @@ fun CompatibilityBottomSheet(
 					)
 				) {
 					Text(
-						text = "Ok",
+						text = stringResource(R.string.ok),
 						style = MaterialTheme.typography.titleSmall
 					)
 				}

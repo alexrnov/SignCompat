@@ -1,13 +1,17 @@
+package alexrnov.signcompat.presentation.components
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import alexrnov.signcompat.presentation.R
 
 @Composable
 fun DisclaimerDialog(
@@ -17,7 +21,7 @@ fun DisclaimerDialog(
 ) {
 	// Рассчитываем ширину фрейма с учетом типа устройства и ориентации
 	val maxDialogWidth = when {
-		isTablet && isLandscape -> 720.dp
+		isTablet && isLandscape -> 700.dp
 		isTablet -> 600.dp
 		isLandscape -> 520.dp
 		else -> 360.dp
@@ -53,7 +57,7 @@ fun DisclaimerDialog(
 				horizontalAlignment = Alignment.CenterHorizontally
 			) {
 				Text(
-					text = "Дисклеймер",
+					text = stringResource(R.string.disclaimer_title),
 					style = if (isTablet) {
 						MaterialTheme.typography.headlineSmall
 					} else {
@@ -66,7 +70,7 @@ fun DisclaimerDialog(
 				Spacer(modifier = Modifier.height(if (isTablet) 20.dp else 16.dp))
 
 				Text(
-					text = "Вся информация и расчеты совместимости в данном приложении носят исключительно развлекательный характер и не являются профессиональной консультацией или руководством к действию.",
+					text = stringResource(R.string.disclaimer_description),
 					style = if (isTablet) {
 						MaterialTheme.typography.bodyLarge
 					} else {
@@ -85,7 +89,7 @@ fun DisclaimerDialog(
 						.heightIn(min = if (isTablet) 48.dp else 40.dp)
 				) {
 					Text(
-						text = "Понятно",
+						text = stringResource(R.string.ok),
 						style = if (isTablet) {
 							MaterialTheme.typography.titleMedium
 						} else {
