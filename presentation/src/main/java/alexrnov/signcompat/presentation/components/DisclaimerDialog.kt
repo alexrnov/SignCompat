@@ -12,6 +12,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import alexrnov.signcompat.presentation.R
+import alexrnov.signcompat.presentation.primaryBrighter
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 
 @Composable
 fun DisclaimerDialog(
@@ -21,9 +25,9 @@ fun DisclaimerDialog(
 ) {
 	// Рассчитываем ширину фрейма с учетом типа устройства и ориентации
 	val maxDialogWidth = when {
-		isTablet && isLandscape -> 700.dp
+		isTablet && isLandscape -> 680.dp
 		isTablet -> 600.dp
-		isLandscape -> 520.dp
+		isLandscape -> 480.dp
 		else -> 360.dp
 	}
 
@@ -34,7 +38,7 @@ fun DisclaimerDialog(
 		else -> 0.9f
 	}
 
-	val contentPadding = if (isTablet) 32.dp else 24.dp
+	val contentPadding = if (isTablet) 24.dp else 16.dp
 
 	Dialog(
 		onDismissRequest = { /* Блокируем закрытие по тапу мимо */ },
@@ -58,11 +62,7 @@ fun DisclaimerDialog(
 			) {
 				Text(
 					text = stringResource(R.string.disclaimer_title),
-					style = if (isTablet) {
-						MaterialTheme.typography.headlineSmall
-					} else {
-						MaterialTheme.typography.titleLarge
-					},
+					style = MaterialTheme.typography.titleLarge,
 					textAlign = TextAlign.Center,
 					color = MaterialTheme.colorScheme.onSurface
 				)
@@ -71,12 +71,18 @@ fun DisclaimerDialog(
 
 				Text(
 					text = stringResource(R.string.disclaimer_description),
-					style = if (isTablet) {
-						MaterialTheme.typography.bodyLarge
-					} else {
-						MaterialTheme.typography.bodyMedium
-					},
+					//style = MaterialTheme.typography.bodyMedium,
+					style = MaterialTheme.typography.bodyMedium.copy(
+						hyphens = Hyphens.Auto,
+						lineBreak = LineBreak(
+							strategy = LineBreak.Strategy.HighQuality,
+							strictness = LineBreak.Strictness.Strict,
+							wordBreak = LineBreak.WordBreak.Default
+						),
+						platformStyle = PlatformTextStyle(includeFontPadding = false)
+					),
 					textAlign = TextAlign.Center,
+					//textAlign = TextAlign.Justify,
 					color = MaterialTheme.colorScheme.onSurfaceVariant
 				)
 
@@ -87,14 +93,16 @@ fun DisclaimerDialog(
 					modifier = Modifier
 						.widthIn(min = if (isTablet) 180.dp else 140.dp)
 						.heightIn(min = if (isTablet) 48.dp else 40.dp)
+						.padding(bottom = if (isTablet) 8.dp else 0.dp)
+					,
+					colors = ButtonDefaults.buttonColors(
+						containerColor = MaterialTheme.colorScheme.primaryBrighter,
+						contentColor = MaterialTheme.colorScheme.onPrimary
+					)
 				) {
 					Text(
 						text = stringResource(R.string.ok),
-						style = if (isTablet) {
-							MaterialTheme.typography.titleMedium
-						} else {
-							MaterialTheme.typography.labelLarge
-						}
+						style = MaterialTheme.typography.titleSmall
 					)
 				}
 			}
